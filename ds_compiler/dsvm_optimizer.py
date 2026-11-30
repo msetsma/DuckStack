@@ -1,4 +1,5 @@
 import ast
+import math
 import operator
 from dsvm_common import *
 
@@ -70,6 +71,8 @@ def c_style_div(a, b):
     return int(a / b)
 
 def c_style_mod(a, b):
+    if b == 0:
+        raise ZeroDivisionError('modulo by zero')  # math.fmod(a, 0) raises ValueError; keep % 0 like / 0
     return int(math.fmod(a, b))
 
 def optimize_ast(tree, remove_unused_func=True):
