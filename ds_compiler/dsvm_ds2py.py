@@ -49,8 +49,6 @@ def ensure_valid_python_blocks(lines):
                     indent_lvl=current_indent + 1,
                     source_fn=line.source_fn
                 )
-                pass_line.py_lnum_sf1 = line.py_lnum_sf1 
-                
                 fixed_lines.append(pass_line)
                 
     return fixed_lines
@@ -125,13 +123,17 @@ def run_all(program_listing):
         else:
             new_listing.append(line_obj)
 
-    for index, line_obj in enumerate(new_listing):
-        line_obj.py_lnum_sf1 = index+1
+    for line_obj in new_listing:
         if line_has_unconsumed_stack_value(line_obj):
             line_obj.content = f"{DUMMY_VAR_NAME} = " + line_obj.content
     # print("Transpiling Done!")
 
     new_listing = ensure_valid_python_blocks(new_listing)
+
+    # B8 fix: number the Python lines after the `pass` lines are inserted,
+    # so an AST lineno maps back to the right duckyScript line.
+    for index, line_obj in enumerate(new_listing):
+        line_obj.py_lnum_sf1 = index+1
 
     return new_listing
 

@@ -1,5 +1,6 @@
 import sys
 from dsvm_common import *
+from dsvm_common import compile_result, get_orig_ds_line_from_orig_ds_lnum_sf1
 import dsvm_preprocessor
 import dsvm_ds2py
 import ast
@@ -9,7 +10,10 @@ import copy
 from collections import defaultdict
 import traceback
 import re
+import logging
 import dsvm_optimizer
+
+_logger = logging.getLogger(__name__)
 
 """
 duckyscript VM changelog
@@ -33,7 +37,6 @@ single stack
 a lot more look at notes
 """
 DS_VM_VERSION = 2
-print_asm = False
 
 arith_lookup = {
     "Eq" : OP_EQ,
@@ -64,8 +67,6 @@ arith_lookup = {
     "USub" : OP_USUB,
 }
 
-global_context_dict = {}
-
 def make_instruction_pushc(value, comment: str = ""):
     val = int(value) & 0xFFFFFFFF
     if val > 0xFFFF:
@@ -74,14 +75,14 @@ def make_instruction_pushc(value, comment: str = ""):
         return dsvm_instruction(opcode=OP_PUSHC16, payload=val, comment=comment)
     return dsvm_instruction(opcode=OP_PUSHC8, payload=val, comment=comment)
 
-def print_assembly_list(asmlist):
+def print_assembly_list(asmlist: list, print_asm: bool = False) -> None:
     if print_asm is False:
         return
     for item in asmlist:
         print(item)
 
 def print_full_assembly_from_context_dict(ctx_dict):
-    if print_asm is False:
+    if ctx_dict.get('print_asm', False) is False:
         return
     bin_size_bytes = 0
     for item in ctx_dict["root_assembly_list"]:
@@ -132,7 +133,7 @@ def is_known_global(name, ctx_dict):
     try:
         return name in ctx_dict["user_declared_var_dict"][None]
     except Exception as e:
-        print("is_known_global:", e)
+        _logger.debug('is_known_global: %s', e)
     return False
 
 def classify_name(name: str, current_function: str | None, ctx_dict) -> int:
@@ -435,6 +436,7 @@ def replace_var_in_str(instruction, arg_and_local_var_lookup, udgv_lookup):
     return result
 
 def compile_to_bin(rdict):
+    print_asm = rdict.get('print_asm', False)
     if print_asm:
         print("\n\n--------- Assembly Listing, (Mildly) Optimised, Unresolved: ---------")
         print_full_assembly_from_context_dict(rdict)
@@ -452,11 +454,13 @@ def compile_to_bin(rdict):
     if len(user_declared_global_var_addr_lookup) > MAX_UDV_COUNT:
         raise ValueError("Too many user-declared global variables")
 
-    print("\n--------- Global Variables ---------")
-    print(user_declared_global_var_addr_lookup)
-    print("\n--------- Func Args and Local Variables ---------")
-    for key in func_arg_and_local_var_lookup:
-        print(f"{key}: {func_arg_and_local_var_lookup[key]}")
+    # B46 fix: these listings print only when asked (should_print), like the assembly.
+    if print_asm:
+        print("\n--------- Global Variables ---------")
+        print(user_declared_global_var_addr_lookup)
+        print("\n--------- Func Args and Local Variables ---------")
+        for key in func_arg_and_local_var_lookup:
+            print(f"{key}: {func_arg_and_local_var_lookup[key]}")
 
     final_assembly_list = []
     """
@@ -545,7 +549,7 @@ def compile_to_bin(rdict):
 
     if print_asm:
         print("\n\n--------- Assembly Listing, Resolved: ---------")
-        print_assembly_list(final_assembly_list)
+        print_assembly_list(final_assembly_list, print_asm)
         for key in user_strings_dict:
             print(f"{user_strings_dict[key]}   DATA: {key}")
 
@@ -577,10 +581,17 @@ def flip_import_line_number(import_dict):
             line_obj.orig_lnum_sf1 *= -1
 
 def make_dsb_with_exception(program_listing, should_print=False, remove_unused_func=True, import_name_to_line_obj_dict=None):
-    global global_context_dict
-    global print_asm
-    print_asm = should_print
+    return _make_dsb(program_listing, should_print, remove_unused_func, import_name_to_line_obj_dict, {})
 
+def _make_dsb(program_listing: list, should_print: bool, remove_unused_func: bool, import_name_to_line_obj_dict: dict | None, ctx_holder: dict) -> compile_result:
+    """
+    Compile one script. The compile state lives in this call only (no module
+    globals): ctx_holder['rdict'] is set to it once preprocessing succeeds,
+    so make_dsb_no_exception reports the error line of THIS compile (B28).
+    """
+    # The compiler changes import line objects in place (sign flip, VAR strip,
+    # operator rewrite), so each compile works on its own copy (B2).
+    import_name_to_line_obj_dict = copy.deepcopy(import_name_to_line_obj_dict)
     flip_import_line_number(import_name_to_line_obj_dict)
 
     orig_listing = copy.deepcopy(program_listing)
@@ -595,7 +606,8 @@ def make_dsb_with_exception(program_listing, should_print=False, remove_unused_f
         )
         return comp_result
 
-    global_context_dict = rdict
+    ctx_holder['rdict'] = rdict
+    rdict['print_asm'] = should_print
     rdict["orig_listing"] = orig_listing
     post_pp_listing = rdict["dspp_listing_with_indent_level"]
     pyout = dsvm_ds2py.run_all(post_pp_listing)
@@ -631,7 +643,8 @@ def make_dsb_with_exception(program_listing, should_print=False, remove_unused_f
         rdict["caller_func_name"] = None
         dsvm_myast.postorder_walk(statement, visit_node, rdict)
 
-    print("\n\n--------- Assembly Listing, Unoptimised, Unresolved: ---------")
+    if should_print:
+        print("\n\n--------- Assembly Listing, Unoptimised, Unresolved: ---------")
     print_full_assembly_from_context_dict(rdict)
     rdict['func_arg_and_local_var_lookup'] = group_vars(rdict)
     dsvm_optimizer.replace_dummy_with_drop_from_context_dict(rdict)
@@ -646,23 +659,23 @@ def make_dsb_with_exception(program_listing, should_print=False, remove_unused_f
     return comp_result
 
 def make_dsb_no_exception(program_listing, should_print=False, remove_unused_func=True, import_name_to_line_obj_dict=None):
-    global print_asm
-    print_asm = should_print
+    ctx_holder = {}
     try:
-        return make_dsb_with_exception(program_listing, should_print, remove_unused_func, import_name_to_line_obj_dict)
+        return _make_dsb(program_listing, should_print, remove_unused_func, import_name_to_line_obj_dict, ctx_holder)
     except Exception as e:
-        print("MDNE:", traceback.format_exc())
+        _logger.debug('MDNE: %s', traceback.format_exc())
+        # B28 fix: the line comes from this compile's own state; an exception
+        # before preprocessing finished reports line 0.
+        ctx_dict = ctx_holder.get('rdict', {})
         comp_result = compile_result(
             is_success=False,
             error_comment = str(e),
-            error_line_number_starting_from_1 = global_context_dict.get('latest_orig_ds_lnum_sf1', 0),
-            error_line_str = get_orig_ds_line_from_orig_ds_lnum_sf1(global_context_dict, global_context_dict.get('latest_orig_ds_lnum_sf1', '')),
+            error_line_number_starting_from_1 = ctx_dict.get('latest_orig_ds_lnum_sf1', 0),
+            error_line_str = get_orig_ds_line_from_orig_ds_lnum_sf1(ctx_dict, ctx_dict.get('latest_orig_ds_lnum_sf1', '')),
         )
         return comp_result
 
 def print_bin_output(binarr):
-    if print_asm is False:
-        return
     print("----- Binary output ------")
     for bbb in binarr:
         print(f"{bbb:02x}", end=" ")

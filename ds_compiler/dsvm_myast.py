@@ -2,7 +2,10 @@ import sys
 import ast
 import symtable
 import copy
+import logging
 from dsvm_common import *
+
+_logger = logging.getLogger(__name__)
 
 def find_function_table(root: symtable.SymbolTable, func_name: str):
     for child in root.get_children():
@@ -20,12 +23,18 @@ def how_many_args(func_name, ctx_dict):
     return len(args_list)
 
 def print_node_info(node):
+    # B46 fix: debug output goes to logging, not stdout.
+    if not _logger.isEnabledFor(logging.DEBUG):
+        return
     lineno = getattr(node, "lineno", None)
-    print(f"---Line {lineno}: {type(node)}---")
-    for item in node._fields:
-        if getattr(node, item, None) is not None:
-            print(f"{item}: {getattr(node, item, None)}")
-    print()
+    fields = {item: getattr(node, item, None) for item in node._fields if getattr(node, item, None) is not None}
+    _logger.debug('Line %s: %s %s', lineno, type(node), fields)
+
+def make_label(kind: str, ctx_dict: dict) -> str:
+    # Labels are numbered once per compile instead of by DS line number,
+    # so two blocks never share a label (see B8).
+    ctx_dict['label_count'] = ctx_dict.get('label_count', 0) + 1
+    return f"{kind}@{ctx_dict['label_count']}"
 
 AST_LEAF_NODES = (
     ast.Name,
@@ -117,8 +126,8 @@ def postorder_walk(node, action, ctx_dict):
         postorder_walk(node.op, action, ctx_dict)
         postorder_walk(node.target, action, ctx_dict)
     elif isinstance(node, ast.If):
-        if_skip_label = f"{node.__class__.__name__}_skip@{this_orig_ds_lnum_sf1}"
-        if_end_label = f"{node.__class__.__name__}_end@{this_orig_ds_lnum_sf1}"
+        if_skip_label = make_label('If_skip', ctx_dict)
+        if_end_label = make_label('If_end', ctx_dict)
         if len(node.orelse) == 0:
             if_skip_label = if_end_label
         ctx_dict['if_destination_label'] = if_skip_label
@@ -133,8 +142,8 @@ def postorder_walk(node, action, ctx_dict):
                 postorder_walk(item, action, ctx_dict)
         action(add_nop(if_end_label), ctx_dict)
     elif isinstance(node, ast.While):
-        while_start_label = f"{node.__class__.__name__}_start@{this_orig_ds_lnum_sf1}"
-        while_end_label = f"{node.__class__.__name__}_end@{this_orig_ds_lnum_sf1}"
+        while_start_label = make_label('While_start', ctx_dict)
+        while_end_label = make_label('While_end', ctx_dict)
         action(add_nop(while_start_label), ctx_dict)
         postorder_walk(node.test, action, ctx_dict)
         # B1 fix: save the enclosing loop's labels and restore them after the body,

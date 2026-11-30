@@ -2,6 +2,9 @@ import sys
 from dsvm_common import *
 import copy
 import re
+import logging
+
+_logger = logging.getLogger(__name__)
 
 def needs_rstrip(first_word):
     if first_word == kw_STRING:
@@ -628,8 +631,7 @@ class import_result(IntEnum):
     ALREADY_IMPORTED = 1
     NEW_IMPORT = 2
 
-already_imported_header_set = set()
-def get_import_lineobjs(first_word, import_name_to_line_obj_dict):
+def get_import_lineobjs(first_word: str, import_name_to_line_obj_dict: dict | None, already_imported_header_set: set) -> tuple[import_result, list]:
     if import_name_to_line_obj_dict is None:
         return import_result.NOT_IMPORT_COMMAND, []
     new_lineobj_list = []
@@ -642,7 +644,8 @@ def get_import_lineobjs(first_word, import_name_to_line_obj_dict):
 
 def run_all(program_listing, import_name_to_line_obj_dict=None):
     all_def_dict = get_default_def_dict()
-    already_imported_header_set.clear()
+    # Per-compile state, not a module global: each USE_* import is spliced once.
+    already_imported_header_set = set()
     # ----------- expand STRING_BLOCKm, STRINGLN_BLOCK, and REM_BLOCK. split STRING and STRINGLN ----------
     rdict = single_pass(program_listing, all_def_dict)
     if rdict['is_success'] is False:
@@ -665,7 +668,7 @@ def run_all(program_listing, import_name_to_line_obj_dict=None):
 
         first_word = line_obj.content.split(" ")[0]
         
-        imp_result, imported_lineobj_list = get_import_lineobjs(first_word, import_name_to_line_obj_dict)
+        imp_result, imported_lineobj_list = get_import_lineobjs(first_word, import_name_to_line_obj_dict, already_imported_header_set)
         if imp_result == import_result.ALREADY_IMPORTED:
             continue
         if imp_result == import_result.NEW_IMPORT and len(imported_lineobj_list) > 0:
@@ -718,7 +721,7 @@ def run_all(program_listing, import_name_to_line_obj_dict=None):
     if rdict['is_success'] is False:
         return rdict
 
-    print("---------First Pass OK!---------")
+    _logger.debug('First Pass OK')
     # ----- Second Pass -------------
 
     second_pass_program_listing = []
@@ -763,8 +766,8 @@ def run_all(program_listing, import_name_to_line_obj_dict=None):
                 rdict['comments'] = "Invalid REPEAT count"
                 return rdict
             last_line = second_pass_program_listing[-1]
-            for x in range(repeat_count):
-                second_pass_program_listing.append(last_line)
+            # B29 fix: append copies, so later per-line changes hit one line only.
+            second_pass_program_listing.extend(copy.deepcopy(last_line) for _ in range(repeat_count))
         elif this_line.startswith(kw_LOOP):
             presult, pcomment, value = check_loop(this_line)
             if needs_end_if:

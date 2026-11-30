@@ -3,6 +3,9 @@ from dataclasses import dataclass
 import struct
 import keyword
 import uuid
+import logging
+
+_logger = logging.getLogger(__name__)
 
 DSVM_VERSION = 2
 
@@ -1001,7 +1004,7 @@ def get_orig_ds_line_from_orig_ds_lnum_sf1(ctx_dict, lnumsf1):
     try:
         return ctx_dict['orig_listing'][lnumsf1-1].content
     except Exception as e:
-        print("get_orig_ds_line_from_orig_ds_lnum_sf1:", e)
+        _logger.debug('get_orig_ds_line_from_orig_ds_lnum_sf1: %s', e)
     return ""
 
 ds_kw_set = {v for k, v in globals().items() if k.startswith('kw_')}
