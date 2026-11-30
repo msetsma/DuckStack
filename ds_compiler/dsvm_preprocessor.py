@@ -808,16 +808,19 @@ def preprocess_import_str_dict(import_str_dict):
     for key in import_str_dict:
         lineobj_list = make_list_of_ds_line_obj_from_str_listing(import_str_dict[key], key)
         rdict = run_all(lineobj_list)
+        # B53 (fixed): run_all() sets define_dict only on success. On failure keep the
+        # import's own lines so a script that imports them reports the error;
+        # scripts that do not import them still compile.
+        if rdict['is_success'] is False:
+            preprocessed_import_lineobj_dict[key] = lineobj_list
+            continue
         # after run_all(), DEFINEs would have been replaced. This add them back to be included in other scripts.
         user_define_dict = {k:v for k, v in rdict['define_dict'].items() if k not in get_default_def_dict()}
         for defkey in user_define_dict:
             user_def_lineobj = ds_line(f"DEFINE {defkey} {user_define_dict[defkey]}", orig_lnum_sf1=1)
             lineobj_list.insert(0, user_def_lineobj)
             rdict["dspp_listing_with_indent_level"].insert(0, user_def_lineobj)
-        if rdict['is_success'] is False:
-            preprocessed_import_lineobj_dict[key] = lineobj_list
-        else:
-            preprocessed_import_lineobj_dict[key] = rdict["dspp_listing_with_indent_level"]
+        preprocessed_import_lineobj_dict[key] = rdict["dspp_listing_with_indent_level"]
     return preprocessed_import_lineobj_dict
 
 if __name__ == "__main__":
