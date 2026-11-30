@@ -137,11 +137,16 @@ def postorder_walk(node, action, ctx_dict):
         while_end_label = f"{node.__class__.__name__}_end@{this_orig_ds_lnum_sf1}"
         action(add_nop(while_start_label), ctx_dict)
         postorder_walk(node.test, action, ctx_dict)
+        # B1 fix: save the enclosing loop's labels and restore them after the body,
+        # so a CONTINUE/LBREAK after a nested loop targets its own loop.
+        outer_while_labels = (ctx_dict.get('while_start_label'), ctx_dict.get('while_end_label'))
         ctx_dict['while_start_label'] = while_start_label
         ctx_dict['while_end_label'] = while_end_label
         action(node, ctx_dict)
         for item in node.body:
             postorder_walk(item, action, ctx_dict)
+        if outer_while_labels[0] is not None:
+            ctx_dict['while_start_label'], ctx_dict['while_end_label'] = outer_while_labels
         action(add_jmp(while_start_label), ctx_dict)
         action(add_nop(while_end_label), ctx_dict)
     elif isinstance(node, ast.Call):
