@@ -456,6 +456,9 @@ class compile_result:
     error_line_number_starting_from_1 : int = 0
     error_line_str: str = ""
     bin_array : bytes = bytes()
+    # B32: where the error line comes from: DSVM_DEFAULT_FN for the script itself,
+    # the import name (e.g. USE_UH, USE_STDLIB) for an imported line, "" if unknown.
+    error_source_fn: str = ''
 
 # CPU instructions
 OP_NOP = Opcode("NOP", 0, 1)
@@ -845,6 +848,14 @@ class dsvm_instruction:
 
         lines.append("".join(parts))
         return "\n".join(lines)
+
+def get_ds_line_obj_from_py_lnumsf1(rdict: dict, this_pylnum_sf1: int | None) -> ds_line | None:
+    if this_pylnum_sf1 is None:
+        return None
+    for line_obj in rdict['ds2py_listing']:
+        if line_obj.py_lnum_sf1 == this_pylnum_sf1:
+            return line_obj
+    return None
 
 def get_orig_ds_lnumsf1_from_py_lnumsf1(rdict, this_pylnum_sf1, onerr=None):
     if this_pylnum_sf1 is None:

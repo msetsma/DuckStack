@@ -4,6 +4,7 @@ import symtable
 import copy
 import logging
 from dsvm_common import *
+from dsvm_common import get_ds_line_obj_from_py_lnumsf1
 
 _logger = logging.getLogger(__name__)
 
@@ -67,9 +68,10 @@ def is_leaf(node):
 
 def postorder_walk(node, action, ctx_dict):
     this_pylnum_sf1 = getattr(node, "lineno", None)
-    this_orig_ds_lnum_sf1 = get_orig_ds_lnumsf1_from_py_lnumsf1(ctx_dict, this_pylnum_sf1)
-    if this_orig_ds_lnum_sf1 is not None:
-        ctx_dict['latest_orig_ds_lnum_sf1'] = this_orig_ds_lnum_sf1
+    this_line_obj = get_ds_line_obj_from_py_lnumsf1(ctx_dict, this_pylnum_sf1)
+    if this_line_obj is not None and this_line_obj.orig_lnum_sf1 is not None:
+        ctx_dict['latest_orig_ds_lnum_sf1'] = this_line_obj.orig_lnum_sf1
+        ctx_dict['latest_source_fn'] = this_line_obj.source_fn
     if isinstance(node, ast.Expr):
         postorder_walk(node.value, action, ctx_dict)
     elif isinstance(node, ast.BinOp):
