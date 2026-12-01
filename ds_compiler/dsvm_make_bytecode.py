@@ -581,6 +581,15 @@ def flip_import_line_number(import_dict):
         for line_obj in import_dict[key]:
             line_obj.orig_lnum_sf1 *= -1
 
+PARSER_ONLY_ERROR = 'Unknown command or invalid syntax'
+
+def parser_error_comment(msg: str) -> str:
+    # B64 fix: Python's bare "invalid syntax" says nothing about the duckyScript
+    # line (an unknown command, a stray word); Python's specific messages stay.
+    if msg.startswith('invalid syntax'):
+        return PARSER_ONLY_ERROR
+    return msg
+
 def make_dsb_with_exception(program_listing, should_print=False, remove_unused_func=True, import_name_to_line_obj_dict=None):
     return _make_dsb(program_listing, should_print, remove_unused_func, import_name_to_line_obj_dict, {})
 
@@ -622,9 +631,9 @@ def _make_dsb(program_listing: list, should_print: bool, remove_unused_func: boo
         error_line_obj = get_ds_line_obj_from_py_lnumsf1(rdict, e.lineno)
         comp_result = compile_result(
             is_success = False,
-            error_comment = e.msg,
+            error_comment = parser_error_comment(e.msg),
             error_line_number_starting_from_1=get_orig_ds_lnumsf1_from_py_lnumsf1(rdict, e.lineno, onerr=0),
-            error_line_str = e.text,
+            error_line_str = (e.text or '').rstrip('\r\n'),
             error_source_fn = '' if error_line_obj is None else error_line_obj.source_fn,
         )
         return comp_result

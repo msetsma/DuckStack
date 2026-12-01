@@ -1,6 +1,6 @@
 import sys
 from dsvm_common import *
-from dsvm_common import PARSE_ERROR, ds_line, kw_C_COMMENT, kw_DEFINE, kw_END_IF, kw_ENTER, kw_STRING
+from dsvm_common import PARSE_ERROR, ds_hid_keyname_dict, ds_line, kw_C_COMMENT, kw_DEFINE, kw_END_IF, kw_ENTER, kw_STRING, replace_operators
 import copy
 import re
 import logging
@@ -70,8 +70,14 @@ def is_valid_var_name(varname):
             return False, f'Name contains invalid characters: {varname}'
     return True, ''
 
+def strip_define_comment(pgm_line: str) -> str:
+    # B59 fix: the comment starts at the FIRST `//`, as in the pass that cuts
+    # comments from every line; with rsplit on the last `//` the two passes saw
+    # different values and `DEFINE X a//b//c` failed as "already defined".
+    return pgm_line.split(kw_C_COMMENT, 1)[0].rstrip()
+
 def new_define(pgm_line, dd):
-    pgm_line = pgm_line.rsplit(kw_C_COMMENT, 1)[0].rstrip()
+    pgm_line = strip_define_comment(pgm_line)
     define_source_start = skip_whitespace(pgm_line)
     if define_source_start == -1:
         return PARSE_ERROR, "DEFINE content not found"
@@ -92,7 +98,7 @@ def define_name_and_value(pgm_line: str) -> tuple[str, str] | None:
     # Same parsing as new_define(); None if the line is not a well-formed DEFINE.
     if pgm_line.split(' ', 1)[0] != kw_DEFINE:
         return None
-    pgm_line = pgm_line.rsplit(kw_C_COMMENT, 1)[0].rstrip()
+    pgm_line = strip_define_comment(pgm_line)
     define_source_start = skip_whitespace(pgm_line)
     if define_source_start == -1:
         return None
@@ -388,6 +394,12 @@ def split_str_cmd(kw_type, line_obj):
         new_obj = ds_line(content=f'{kw_ENTER}', orig_lnum_sf1=line_obj.orig_lnum_sf1, source_fn=line_obj.source_fn)
         kw_list.append(new_obj)
     return kw_list
+
+def replace_line_operators(pgm_line: str, first_word: str) -> str:
+    # B60 fix: on a key combo line (`CTRL !`) '!' is a key, not the 'not' operator.
+    if first_word not in ds_hid_keyname_dict:
+        return replace_operators(pgm_line)
+    return '!'.join(replace_operators(part) for part in pgm_line.split('!'))
 
 MAX_COMBO = 10
 
@@ -769,7 +781,7 @@ def run_all(program_listing, import_name_to_line_obj_dict=None):
             cpos = line_obj.content.find(kw_C_COMMENT)
             if cpos != -1:
                 line_obj.content = line_obj.content[:cpos].rstrip(" \t")
-            line_obj.content = replace_operators(line_obj.content)
+            line_obj.content = replace_line_operators(line_obj.content, first_word)
         if first_word == kw_PREV_PROFILE:
             line_obj.content = f"{kw_SKIP_PROFILE} -1"
         if first_word == kw_NEXT_PROFILE:
