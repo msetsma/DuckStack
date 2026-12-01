@@ -1,5 +1,6 @@
 import sys
 from dsvm_common import *
+from dsvm_common import get_ds_line_obj_from_py_lnumsf1
 from dsvm_common import compile_result, get_orig_ds_line_from_orig_ds_lnum_sf1
 import dsvm_preprocessor
 import dsvm_ds2py
@@ -603,6 +604,7 @@ def _make_dsb(program_listing: list, should_print: bool, remove_unused_func: boo
             error_comment=rdict.get("comments", ''),
             error_line_str = rdict.get('error_line_str', ''),
             error_line_number_starting_from_1=rdict.get('error_line_number_starting_from_1', 0),
+            error_source_fn=rdict.get('error_source_fn', ''),
         )
         return comp_result
 
@@ -617,11 +619,13 @@ def _make_dsb(program_listing: list, should_print: bool, remove_unused_func: boo
         my_tree = ast.parse(source, mode="exec")
         my_tree = dsvm_optimizer.optimize_ast(my_tree, remove_unused_func)
     except SyntaxError as e:
+        error_line_obj = get_ds_line_obj_from_py_lnumsf1(rdict, e.lineno)
         comp_result = compile_result(
             is_success = False,
             error_comment = e.msg,
             error_line_number_starting_from_1=get_orig_ds_lnumsf1_from_py_lnumsf1(rdict, e.lineno, onerr=0),
             error_line_str = e.text,
+            error_source_fn = '' if error_line_obj is None else error_line_obj.source_fn,
         )
         return comp_result
     if should_print:
@@ -672,6 +676,7 @@ def make_dsb_no_exception(program_listing, should_print=False, remove_unused_fun
             error_comment = str(e),
             error_line_number_starting_from_1 = ctx_dict.get('latest_orig_ds_lnum_sf1', 0),
             error_line_str = get_orig_ds_line_from_orig_ds_lnum_sf1(ctx_dict, ctx_dict.get('latest_orig_ds_lnum_sf1', '')),
+            error_source_fn = ctx_dict.get('latest_source_fn', ''),
         )
         return comp_result
 
