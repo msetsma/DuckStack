@@ -1,5 +1,4 @@
 import ast
-import math
 import operator
 from dsvm_common import *
 
@@ -63,17 +62,45 @@ def replace_dummy_with_drop_from_context_dict(ctx_dict):
 
 """
 Performs dead function elimination and constant folding
-Only on operators unaffected by `_UNSIGNED_MODE`
+
+B24 fix: a fold gives exactly what the VM computes (binop_* in ds_vm.c), on
+signed 32-bit operands. Where C leaves the result to the CPU or the VM stops
+with an error, the helpers return None and the operation stays for the device.
 """
 
+INT32_MIN = -0x80000000
 
-def c_style_div(a, b):
-    return int(a / b)
+def to_int32(value: int) -> int:
+    """The value as the VM holds it: the low 32 bits, read as signed."""
+    value &= 0xFFFFFFFF
+    return value - 0x100000000 if value & 0x80000000 else value
 
-def c_style_mod(a, b):
-    if b == 0:
-        raise ZeroDivisionError('modulo by zero')  # math.fmod(a, 0) raises ValueError; keep % 0 like / 0
-    return int(math.fmod(a, b))
+def c_style_div(a: int, b: int) -> int | None:
+    # x / 0 stops the script; INT32_MIN / -1 is undefined in C
+    if b == 0 or (a == INT32_MIN and b == -1):
+        return None
+    quotient = abs(a) // abs(b)
+    return quotient if (a < 0) == (b < 0) else -quotient
+
+def c_style_mod(a: int, b: int) -> int | None:
+    quotient = c_style_div(a, b)
+    return None if quotient is None else a - b * quotient
+
+def vm_pow(base: int, exponent: int) -> int:
+    # three-argument pow: `2 ** huge` takes no time and no memory
+    return 0 if exponent < 0 else pow(base, exponent, 0x100000000)
+
+def vm_shift_left(a: int, b: int) -> int | None:
+    # a shift by 32 or more, or by a negative count, differs per CPU
+    return a << b if 0 <= b < 32 else None
+
+def vm_shift_right(a: int, b: int) -> int | None:
+    return a >> b if 0 <= b < 32 else None
+
+def vm_is_true(value: object) -> bool:
+    if isinstance(value, int):
+        return to_int32(value) != 0
+    return bool(value) and value != '\0'  # a one-char literal is its code
 
 def optimize_ast(tree, remove_unused_func=True):
     # --- Step 1: Reachability Analysis (Conditional) ---
@@ -125,15 +152,10 @@ def optimize_ast(tree, remove_unused_func=True):
             # 2. Constant Folding for Binary Operators
             if isinstance(node.left, ast.Constant) and isinstance(node.right, ast.Constant):
                 if isinstance(node.left.value, int) and isinstance(node.right.value, int):
-                    try:
-                        val = self._apply_bin_op(node.op, node.left.value, node.right.value)
-                        # Check if optimization was possible (val is not None)
-                        if val is not None:
-                            # Cast to int to ensure type consistency (e.g. for division)
-                            return ast.Constant(value=int(val))
-                    except (ZeroDivisionError, OverflowError):
-                        # Leave the node as is if it causes a runtime error (let the runtime handle it)
-                        pass
+                    val = self._apply_bin_op(node.op, to_int32(node.left.value), to_int32(node.right.value))
+                    # None: left to the runtime
+                    if val is not None:
+                        return ast.Constant(value=to_int32(val))
             return node
 
         def visit_Compare(self, node):
@@ -149,7 +171,7 @@ def optimize_ast(tree, remove_unused_func=True):
                 if isinstance(left, ast.Constant) and isinstance(right, ast.Constant):
                      if isinstance(left.value, int) and isinstance(right.value, int):
                         try:
-                            val = self._apply_cmp_op(op, left.value, right.value)
+                            val = self._apply_cmp_op(op, to_int32(left.value), to_int32(right.value))
                             if val is not None:
                                 # Convert boolean result to integer (1 or 0)
                                 return ast.Constant(value=int(val)) 
@@ -164,9 +186,9 @@ def optimize_ast(tree, remove_unused_func=True):
                 raw_values = [v.value for v in node.values]
                 final_val = 0
                 if isinstance(node.op, ast.And):
-                    final_val = 1 if all(raw_values) else 0
+                    final_val = 1 if all(map(vm_is_true, raw_values)) else 0
                 elif isinstance(node.op, ast.Or):
-                    final_val = 1 if any(raw_values) else 0
+                    final_val = 1 if any(map(vm_is_true, raw_values)) else 0
                 return ast.Constant(value=final_val)
             return node
         
@@ -178,14 +200,14 @@ def optimize_ast(tree, remove_unused_func=True):
                 ast.Add: operator.add,
                 ast.Sub: operator.sub,
                 ast.Mult: operator.mul,
-                ast.Pow: operator.pow,
+                ast.Pow: vm_pow,
                 ast.Div: c_style_div,     
                 ast.FloorDiv: c_style_div,
                 ast.Mod: c_style_mod,         
                 
                 # Bitwise / Shifts
-                ast.LShift: operator.lshift,   # LSL
-                ast.RShift: operator.rshift,   # ASR (Python >> is arithmetic on signed ints)
+                ast.LShift: vm_shift_left,     # LSL
+                ast.RShift: vm_shift_right,    # ASR (Python >> is arithmetic on signed ints)
                 ast.BitOr: operator.or_,       # BITOR
                 ast.BitXor: operator.xor,      # BITXOR
                 ast.BitAnd: operator.and_,     # BITAND
