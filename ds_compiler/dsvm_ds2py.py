@@ -1,14 +1,92 @@
 import sys
 from dsvm_common import *
+from dsvm_common import ds_builtin_func_lookup
 import dsvm_preprocessor
 import copy
 import ast
+import re
+from functools import cache, lru_cache
 
 def make_str_func(first_word, this_line):
     str_content = this_line[len(first_word)+1:]
     return f"{first_word}({repr(str_content)})"
 
-def make_arg_func(first_word, this_line):
+# With two or more arguments, a longer line is not regrouped: the search parses
+# every run of words.
+MAX_SPACED_WORDS = 32
+MAX_SPACED_CHARS = 512
+
+def parse_expression(text: str) -> ast.expr | None:
+    """The expression in text; None if it is not one or the code generator rejects it."""
+    try:
+        body = ast.parse(text, mode='eval').body
+    except (SyntaxError, ValueError, RecursionError, MemoryError):
+        return None
+    for node in ast.walk(body):
+        if isinstance(node, (ast.Tuple, ast.Starred, ast.keyword)):
+            return None
+        if isinstance(node, ast.Call) and not isinstance(node.func, ast.Name):
+            return None
+        if isinstance(node, ast.Constant) and isinstance(node.value, str) and len(node.value) != 1:
+            return None
+    return body
+
+def is_call_with_args(text: str, arg_len: int) -> bool:
+    body = parse_expression(text)
+    return isinstance(body, ast.Call) and len(body.args) == arg_len
+
+@lru_cache(maxsize=256)  # REPEAT compiles the same line up to 256 times
+def group_spaced_args(arg_text: str, arg_len: int) -> tuple[str, ...] | None:
+    """
+    Split arg_text at spaces into exactly arg_len expressions (`10 + 5 3` is
+    `10 + 5` and `3`). None if that is impossible, or possible in more than one
+    way (`x (1) y (2)` for three arguments), so an ambiguous line stays an error.
+    """
+    words = [match.span() for match in re.finditer(r'\S+', arg_text)]
+    if arg_len > 1 and (len(words) > MAX_SPACED_WORDS or len(arg_text) > MAX_SPACED_CHARS):
+        return None
+
+    @cache
+    def argument(start: int, end: int) -> str | None:
+        # a lone + or - between spaces joins its neighbours, it is not a sign
+        if start > 0 and arg_text[slice(*words[start])] in ('+', '-'):
+            return None
+        # `10 -5` is two arguments, as in every line that compiles without grouping
+        for index in range(start + 1, end):
+            if re.match(r'[+-]\S', arg_text[words[index][0]:]) and argument(start, index) is not None:
+                return None
+        text = arg_text[words[start][0]:words[end - 1][1]]
+        return None if parse_expression(text) is None else text
+
+    # splits[n]: up to two ways to make the arguments so far from the first n words
+    splits: dict[int, list[tuple[str, ...]]] = {0: [()]}
+    for arg_index in range(arg_len):
+        is_last = arg_index == arg_len - 1
+        next_splits: dict[int, list[tuple[str, ...]]] = {}
+        for start, ways in splits.items():
+            for end in range(len(words) if is_last else start + 1, len(words) + 1):
+                text = argument(start, end) if start < end else None
+                if text is not None:
+                    found = next_splits.get(end, []) + [(*way, text) for way in ways]
+                    next_splits[end] = found[:2]
+        splits = next_splits
+    ways = splits.get(len(words), [])
+    return ways[0] if len(ways) == 1 else None
+
+def make_arg_func(first_word: str, this_line: str) -> str:
+    one_arg_per_space = split_args_at_spaces(first_word, this_line)
+    arg_len = ds_builtin_func_lookup[first_word].arg_len
+    # B31 fix: only a line that cannot compile this way is grouped into expressions
+    if is_call_with_args(one_arg_per_space, arg_len):
+        return one_arg_per_space
+    args = group_spaced_args(this_line[len(first_word)+1:].strip(), arg_len)
+    if args is None:
+        return one_arg_per_space
+    grouped = f"{first_word}({', '.join(args)})"
+    # a `#` comment in the last argument would swallow the bracket
+    return grouped if is_call_with_args(grouped, arg_len) else one_arg_per_space
+
+def split_args_at_spaces(first_word: str, this_line: str) -> str:
     args = this_line[len(first_word)+1:].strip().split(" ")
     final_str = first_word + "("
     for item in args:
