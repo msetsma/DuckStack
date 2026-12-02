@@ -1,0 +1,28 @@
+# Packages the compiler (ds_compiler/) so other projects can install it at a
+# pinned commit. Module names stay top level: import dsvm_make_bytecode, etc.
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "duckstack-compiler"
+version = "2.1.0.dev0"
+description = "duckyScript to DuckStack bytecode compiler"
+requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+# Installed from this repository only; PyPI rejects this classifier.
+classifiers = ["Private :: Do Not Upload"]
+
+[tool.setuptools]
+package-dir = { "" = "ds_compiler" }
+# A new ds_compiler module must be added here, or it is left out of the wheel.
+py-modules = [
+    "dsvm_common",
+    "dsvm_ds2py",
+    "dsvm_make_bytecode",
+    "dsvm_myast",
+    "dsvm_optimizer",
+    "dsvm_preprocessor",
+]
