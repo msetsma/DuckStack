@@ -33,12 +33,17 @@ def replace_DEFINE_once(pgm_line, def_dict):
             return replaced_line
     return pgm_line
 
+# A DEFINE that repeats its own name (`DEFINE a a a`, or a name inside its own URL)
+# doubles the line at every step; no line this much longer fits in a .dsb.
+MAX_DEFINE_GROWTH = 1_000_000
+
 def replace_DEFINE(source, def_dict):
+    max_length = len(source) + MAX_DEFINE_GROWTH
     last_source = ""
     iterations = 0
     max_iterations = max(512, len(def_dict)*2)
     while last_source != source:
-        if iterations > max_iterations:
+        if iterations > max_iterations or len(source) > max_length:
             raise ValueError("Recursive DEFINE")
         last_source = source
         source = replace_DEFINE_once(source, def_dict)
@@ -71,11 +76,20 @@ def is_valid_var_name(varname):
             return False, f'Name contains invalid characters: {varname}'
     return True, ''
 
+def find_define_comment(pgm_line: str) -> int:
+    # B30 fix: `://` is part of a URL, so its `//` starts no comment; any other
+    # `//` does. `://` is read as one token, so `file:///x` has no comment either.
+    for match in re.finditer('://|//', pgm_line):
+        if match.group() == kw_C_COMMENT:
+            return match.start()
+    return -1
+
 def strip_define_comment(pgm_line: str) -> str:
     # B59 fix: the comment starts at the FIRST `//`, as in the pass that cuts
     # comments from every line; with rsplit on the last `//` the two passes saw
     # different values and `DEFINE X a//b//c` failed as "already defined".
-    return pgm_line.split(kw_C_COMMENT, 1)[0].rstrip()
+    cpos = find_define_comment(pgm_line)
+    return (pgm_line if cpos == -1 else pgm_line[:cpos]).rstrip()
 
 def new_define(pgm_line, dd):
     pgm_line = strip_define_comment(pgm_line)
@@ -779,7 +793,8 @@ def run_all(program_listing, import_name_to_line_obj_dict=None):
         if first_word == kw_INJECT_MOD:
             line_obj.content = line_obj.content.replace(kw_INJECT_MOD, "", 1)
         if first_word not in ds_func_to_parse_as_str:
-            cpos = line_obj.content.find(kw_C_COMMENT)
+            is_define = line_obj.content.split()[:1] == [kw_DEFINE]
+            cpos = find_define_comment(line_obj.content) if is_define else line_obj.content.find(kw_C_COMMENT)
             if cpos != -1:
                 line_obj.content = line_obj.content[:cpos].rstrip(" \t")
             line_obj.content = replace_line_operators(line_obj.content, first_word)
