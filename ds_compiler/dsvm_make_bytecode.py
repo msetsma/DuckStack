@@ -381,10 +381,11 @@ def extract_printf_specifier(text):
     # ^             : Start of the string
     # %             : Literal percent sign
     # [-+ #0]* : Optional flags (left-align, sign, space, hash, zero-padding)
-    # (\d+)?        : Optional width (one or more digits)
-    # (\.\d+)?      : Optional precision (a dot followed by digits)
+    # ([0-9]+)?     : Optional width (one or more digits)
+    # (\.[0-9]+)?   : Optional precision (a dot followed by digits)
     # [duxX]        : The type specifier (d, u, x, X)
-    pattern = r"^%[-+ #0]*(\d+)?(\.\d+)?[duxX]"
+    # B62 fix: not \d, which also matches non-ASCII digits; they were then dropped
+    pattern = r'^%[-+ #0]*([0-9]+)?(\.[0-9]+)?[duxX]'
     match = re.match(pattern, text)
     if match:
         return match.group(0)
@@ -427,7 +428,7 @@ def replace_var_in_str(instruction, arg_and_local_var_lookup, udgv_lookup):
             # Emit boundary, payload, boundary
             result.extend(boundary.to_bytes(1, endianness))
             result.extend(payload_bytes)
-            result.extend(printf_format_specifier.encode("ascii", errors="ignore"))
+            result.extend(printf_format_specifier.encode('ascii'))
             result.extend(boundary.to_bytes(1, endianness))
             # skip over format specifier (if any)
             i += len(printf_format_specifier)
