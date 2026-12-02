@@ -408,6 +408,16 @@ But of course you can also try a standalone version below.
 
 `python3 ./dsvm_make_bytecode.py test.txt test.dsb`
 
+### Install as a Package
+
+Other Python projects can install the compiler from this repo (Python 3.13+). Pin a full commit, not a branch: opcodes and the memory map must match the device firmware.
+
+`pip install "duckstack-compiler @ https://github.com/msetsma/DuckStack/archive/<commit>.zip"`
+
+The modules keep their names, e.g. `import dsvm_make_bytecode`.
+
+Releases are tagged `compiler-v<version>`. `release/2.0` is `master` without the `_DT_*` reserved variables, for firmware that has not been checked for them.
+
 ### Execute
 
 A minimal C-based VM is provided. Based on real duckyPad firmware, but uses placeholders for hardware commands.
