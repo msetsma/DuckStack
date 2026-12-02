@@ -27,9 +27,10 @@ def replace_DEFINE_once(pgm_line, def_dict):
     for key in def_dict_list_longest_first:
         value = str(def_dict[key])
         pattern = r'\b' + re.escape(key) + r'\b'
-        pgm_line, sub_count = re.subn(pattern, lambda _: value, pgm_line)
-        if sub_count > 0:
-            break
+        replaced_line = re.sub(pattern, lambda _, value=value: value, pgm_line)
+        # B58 fix: an identity DEFINE changes nothing, so go on to the next key
+        if replaced_line != pgm_line:
+            return replaced_line
     return pgm_line
 
 def replace_DEFINE(source, def_dict):
