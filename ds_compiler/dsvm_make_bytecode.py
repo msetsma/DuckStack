@@ -198,7 +198,8 @@ def get_key_combined_value(keyname):
         key_type = KEY_TYPE_CHAR
     else:
         raise ValueError(f"Invalid Key: {keyname}")
-    return ((key_type % 0xff) << 8) | (key_code % 0xff)
+    # B27 fix: & 0xff, not % 0xff, which turned code 255 into 0
+    return ((key_type & 0xff) << 8) | (key_code & 0xff)
 
 def visit_node(node, ctx_dict):
     current_function = ctx_dict.get("func_def_name")
