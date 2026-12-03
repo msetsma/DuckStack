@@ -1,0 +1,58 @@
+name: release
+
+# A pushed tag compiler-v<version> becomes a GitHub release with the wheel and its SHA-256.
+# A release candidate (compiler-v2.0.5rc1) becomes a pre-release. See CONTRIBUTING.md.
+on:
+  push:
+    tags: ['compiler-v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+      # Always this repository, never the one it was forked from.
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v10.3.3
+      - name: Check that the tag names the package version
+        run: |
+          version=$(uv version --short)
+          if [ "$TAG" != "compiler-v$version" ]; then
+            echo "tag $TAG does not match version $version in pyproject.toml"
+            exit 1
+          fi
+      - name: Check that the commit is on a release branch
+        run: |
+          if [ -z "$(git branch -r --contains HEAD --list 'origin/release/*')" ]; then
+            echo "$TAG is on no release/* branch: merge first, then tag the merged commit"
+            exit 1
+          fi
+      - name: Run tests
+        run: uv sync --locked && uv run --locked python -m pytest -n auto
+      - name: Build the wheel
+        run: |
+          uv build --wheel --out-dir dist
+          (cd dist && sha256sum ./*.whl | tee SHA256SUMS)
+      - name: Take the release notes from CHANGELOG.md
+        run: |
+          base="${TAG#compiler-v}"
+          base="${base%%rc*}"
+          awk -v head="## $base " 'index($0 " ", head) == 1 {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then
+            echo "CHANGELOG.md has no section for $base"
+            exit 1
+          fi
+      - name: Publish
+        run: |
+          flags=(--verify-tag --title "$TAG" --notes-file notes.md)
+          case "$TAG" in *rc*) flags+=(--prerelease) ;; esac
+          gh release create "$TAG" "${flags[@]}" dist/*.whl dist/SHA256SUMS
