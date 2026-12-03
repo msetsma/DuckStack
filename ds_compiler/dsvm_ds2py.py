@@ -1,6 +1,6 @@
 import sys
 from dsvm_common import *
-from dsvm_common import ds_builtin_func_lookup
+from dsvm_common import ds_builtin_func_lookup, ds_line, get_ds_line_obj_from_py_lnumsf1
 import dsvm_preprocessor
 import copy
 import ast
@@ -215,6 +215,23 @@ def run_all(program_listing):
         line_obj.py_lnum_sf1 = index+1
 
     return new_listing
+
+# The two forms in which Python's messages name a line of the transpiled text
+PY_LINE_REFERENCE = re.compile(r'( on line | \(detected at line )(\d+)(\)?)')
+
+def map_line_reference(msg: str, source: str, error_line_obj: ds_line | None, rdict: dict) -> str:
+    """
+    B161 fix: name the script line instead of the transpiled Python line. The number is
+    cut where it could mislead: more than one, a line of an import (negative number; the
+    reader would look in the script), a line the compiler made (0), or a bare CR in the
+    text, which shifts Python's line numbers.
+    """
+    references = PY_LINE_REFERENCE.findall(msg)
+    if len(references) == 1 and error_line_obj is not None and '\r' not in source:
+        named_line_obj = get_ds_line_obj_from_py_lnumsf1(rdict, int(references[0][1]))
+        if named_line_obj is not None and named_line_obj.orig_lnum_sf1 > 0 and error_line_obj.orig_lnum_sf1 > 0:
+            return PY_LINE_REFERENCE.sub(rf'\g<1>{named_line_obj.orig_lnum_sf1}\g<3>', msg)
+    return PY_LINE_REFERENCE.sub('', msg)
 
 if __name__ == "__main__":
     # Require at least input and output arguments
