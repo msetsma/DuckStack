@@ -178,7 +178,9 @@ def find_block_start(program_listing: list[ds_line], lnum: int) -> tuple[str, st
     # Source and text of the line that opens an unclosed block, known by line number only.
     # Imports share negative numbers: when lines of more than one source have
     # this number, both are unknown ('') rather than a guess.
-    lines = [line_obj for line_obj in program_listing if line_obj.orig_lnum_sf1 == lnum]
+    # B165: a DEFINE opens no block. An imported one can share the number of the opening line.
+    lines = [line_obj for line_obj in program_listing
+        if line_obj.orig_lnum_sf1 == lnum and get_first_word(line_obj.content.lstrip(' 	')) != kw_DEFINE]
     if len({line_obj.source_fn for line_obj in lines}) != 1:
         return '', ''
     return lines[0].source_fn, lines[0].orig_content
