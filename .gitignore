@@ -2,3 +2,10 @@ build/
 dist/
 *.egg-info/
 .venv/
+__pycache__/
+.pytest_cache/
+# Written by dsvm_make_bytecode.py and ds_c_vm/compile.py
+pgmlst*
+*.dsb
+ds_c_vm/main
+ds_c_vm/main.exe
