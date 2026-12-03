@@ -651,9 +651,12 @@ reserved_variables_dict = {
 DSVM_DEFAULT_FN = "main"
 
 class ds_line:
-    def __init__(self, content, orig_lnum_sf1=0, indent_lvl=0, source_fn=None):
+    def __init__(self, content: str, orig_lnum_sf1: int = 0, indent_lvl: int = 0, source_fn: str | None = None, orig_content: str | None = None) -> None:
         self.orig_lnum_sf1 = orig_lnum_sf1
         self.content = content
+        # B64: the line as the user wrote it, for error_line_str; the compiler only
+        # rewrites content. A line the compiler makes from another one takes over its text.
+        self.orig_content = content if orig_content is None else orig_content
         self.py_lnum_sf1 = None
         self.indent_level = indent_lvl
         if source_fn is None:
@@ -1005,13 +1008,6 @@ def generate_c_code():
     print_C_opcode_len_lookup()
     print()
     print_C_opcode_def()
-
-def get_orig_ds_line_from_orig_ds_lnum_sf1(ctx_dict, lnumsf1):
-    try:
-        return ctx_dict['orig_listing'][lnumsf1-1].content
-    except Exception as e:
-        _logger.debug('get_orig_ds_line_from_orig_ds_lnum_sf1: %s', e)
-    return ""
 
 ds_kw_set = {v for k, v in globals().items() if k.startswith('kw_')}
 
