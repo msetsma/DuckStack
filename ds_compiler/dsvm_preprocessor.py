@@ -1,6 +1,6 @@
 import sys
 from dsvm_common import *
-from dsvm_common import PARSE_ERROR, ds_hid_keyname_dict, ds_line, kw_C_COMMENT, kw_DEFINE, kw_END_IF, kw_ENTER, kw_STRING, replace_operators
+from dsvm_common import PARSE_ERROR, ds_func_to_parse_as_str, ds_hid_keyname_dict, ds_line, kw_C_COMMENT, kw_DEFINE, kw_ELSE_IF, kw_END_IF, kw_ENTER, kw_FUN, kw_STRING, replace_operators
 import copy
 import re
 import logging
@@ -83,6 +83,15 @@ def is_valid_var_name(varname):
             return False, f'Name contains invalid characters: {varname}'
     return True, ''
 
+def get_first_word(pgm_line: str) -> str:
+    # B166 fix: a tab ends the command word like a space, as single_pass sees it
+    first_word = pgm_line.replace('\t', ' ').split(' ', 1)[0]
+    # B167: after `STRING<tab>` the text is still rewritten like code (`!`, `$`, `//`),
+    # because a change there changes the bytecode of scripts that compile
+    if first_word in ds_func_to_parse_as_str:
+        return pgm_line.split(' ', 1)[0]
+    return first_word
+
 def find_define_comment(pgm_line: str) -> int:
     # B30 fix: `://` is part of a URL, so its `//` starts no comment; any other
     # `//` does. `://` is read as one token, so `file:///x` has no comment either.
@@ -103,7 +112,7 @@ def new_define(pgm_line, dd):
     define_source_start = skip_whitespace(pgm_line)
     if define_source_start == -1:
         return PARSE_ERROR, "DEFINE content not found"
-    segments = pgm_line[define_source_start:].split(' ', 1)
+    segments = re.split('[ \t]', pgm_line[define_source_start:], maxsplit=1)
     if len(segments) != 2:
         return PARSE_ERROR, "empty DEFINE"
     define_source = segments[0]
@@ -118,16 +127,25 @@ def new_define(pgm_line, dd):
 
 def define_name_and_value(pgm_line: str) -> tuple[str, str] | None:
     # Same parsing as new_define(); None if the line is not a well-formed DEFINE.
-    if pgm_line.split(' ', 1)[0] != kw_DEFINE:
+    if get_first_word(pgm_line) != kw_DEFINE:
         return None
     pgm_line = strip_define_comment(pgm_line)
     define_source_start = skip_whitespace(pgm_line)
     if define_source_start == -1:
         return None
-    segments = pgm_line[define_source_start:].split(' ', 1)
+    segments = re.split('[ \t]', pgm_line[define_source_start:], maxsplit=1)
     if len(segments) != 2:
         return None
     return segments[0], segments[1]
+
+def find_define_lines(program_listing: list[ds_line]) -> dict[str, ds_line]:
+    # The first line that defines each name.
+    define_lines: dict[str, ds_line] = {}
+    for line_obj in program_listing:
+        this_define = define_name_and_value(line_obj.content.lstrip(' \t'))
+        if this_define is not None:
+            define_lines.setdefault(this_define[0], line_obj)
+    return define_lines
 
 def find_script_define_conflict(program_listing: list[ds_line], import_line_obj: ds_line, pgm_line: str) -> ds_line | None:
     """
@@ -156,14 +174,16 @@ def find_script_define_conflict(program_listing: list[ds_line], import_line_obj:
             script_line = line_obj
     return script_line
 
-def find_source_fn(program_listing: list[ds_line], lnum: int) -> str:
-    # Source of an error reported by line number only (unclosed blocks).
+def find_block_start(program_listing: list[ds_line], lnum: int) -> tuple[str, str]:
+    # Source and text of the line that opens an unclosed block, known by line number only.
     # Imports share negative numbers: when lines of more than one source have
-    # this number, the source is unknown ('') rather than a guess.
-    sources = {line_obj.source_fn for line_obj in program_listing if line_obj.orig_lnum_sf1 == lnum}
-    if len(sources) != 1:
-        return ''
-    return sources.pop()
+    # this number, both are unknown ('') rather than a guess.
+    # B165: a DEFINE opens no block. An imported one can share the number of the opening line.
+    lines = [line_obj for line_obj in program_listing
+        if line_obj.orig_lnum_sf1 == lnum and get_first_word(line_obj.content.lstrip(' \t')) != kw_DEFINE]
+    if len({line_obj.source_fn for line_obj in lines}) != 1:
+        return '', ''
+    return lines[0].source_fn, lines[0].orig_content
 
 def check_loop(pgm_line):
     try:
@@ -426,7 +446,7 @@ def replace_line_operators(pgm_line: str, first_word: str) -> str:
 MAX_COMBO = 10
 
 def parse_combo(line_obj):
-    combo_keys = [x for x in line_obj.content.split(' ') if len(x) > 0]
+    combo_keys = [x for x in line_obj.content.replace('\t', ' ').split(' ') if len(x) > 0]
     if len(combo_keys) > MAX_COMBO:
         return PARSE_ERROR, f'No more than {MAX_COMBO} combos', None
     for item in [x.lower() for x in combo_keys if x not in ds_hid_keyname_dict.keys()]:
@@ -502,7 +522,8 @@ def single_pass(program_listing, define_dict):
     for line_obj in program_listing:
         line_number_starting_from_1 = line_obj.orig_lnum_sf1
         this_line = line_obj.content.lstrip(' \t')
-        if len(this_line) == 0:
+        # B164 fix: a line of only special whitespace (no-break space, form feed) is empty too
+        if len(this_line.strip()) == 0:
             continue
         first_word = this_line.split()[0]
         if needs_rstrip(first_word):
@@ -623,13 +644,10 @@ def single_pass(program_listing, define_dict):
             # print(error_message)
             return_dict['is_success'] = False
             return_dict['comments'] = pcomment
-            return_dict['error_line_number_starting_from_1'] = line_number_starting_from_1
-            return_dict['error_line_str'] = this_line
-            return_dict['error_source_fn'] = line_obj.source_fn
-            if error_line_obj is not line_obj:
-                return_dict['error_line_number_starting_from_1'] = error_line_obj.orig_lnum_sf1
-                return_dict['error_line_str'] = error_line_obj.content.lstrip(' \t')
-                return_dict['error_source_fn'] = error_line_obj.source_fn
+            return_dict['error_line_number_starting_from_1'] = error_line_obj.orig_lnum_sf1
+            # B163 fix: the user's line, not this_line with its DEFINEs replaced
+            return_dict['error_line_str'] = error_line_obj.orig_content
+            return_dict['error_source_fn'] = error_line_obj.source_fn
             return return_dict
         
     # ----------
@@ -639,7 +657,7 @@ def single_pass(program_listing, define_dict):
         # return_dict['comments'] = f"END_IF missing for IF at line {list(if_search_stack[0].keys())[0]}"
         return_dict['comments'] = "Missing END_IF"
         return_dict['error_line_number_starting_from_1'] = list(if_search_stack[0].keys())[0]
-        return_dict['error_source_fn'] = find_source_fn(program_listing, return_dict['error_line_number_starting_from_1'])
+        return_dict['error_source_fn'], return_dict['error_line_str'] = find_block_start(program_listing, return_dict['error_line_number_starting_from_1'])
         return return_dict
 
     if len(func_search_stack) != 0:
@@ -647,7 +665,7 @@ def single_pass(program_listing, define_dict):
         # return_dict['comments'] = f"END_FUN missing for FUNCTION {func_search_stack[0]}() at line {func_table[func_search_stack[0]]['fun_start']}"
         return_dict['comments'] = "Missing END_FUN"
         return_dict['error_line_number_starting_from_1'] = func_table[func_search_stack[0]]['fun_start']
-        return_dict['error_source_fn'] = find_source_fn(program_listing, return_dict['error_line_number_starting_from_1'])
+        return_dict['error_source_fn'], return_dict['error_line_str'] = find_block_start(program_listing, return_dict['error_line_number_starting_from_1'])
         return return_dict
 
     if len(while_search_stack) != 0:
@@ -655,7 +673,7 @@ def single_pass(program_listing, define_dict):
         # return_dict['comments'] = f"END_WHILE missing for WHILE at line {while_search_stack[-1]}"
         return_dict['comments'] = "Missing END_WHILE"
         return_dict['error_line_number_starting_from_1'] = while_search_stack[-1]
-        return_dict['error_source_fn'] = find_source_fn(program_listing, return_dict['error_line_number_starting_from_1'])
+        return_dict['error_source_fn'], return_dict['error_line_str'] = find_block_start(program_listing, return_dict['error_line_number_starting_from_1'])
         return return_dict
 
     for key in rem_block_table:
@@ -663,8 +681,7 @@ def single_pass(program_listing, define_dict):
             return_dict['is_success'] = False
             return_dict['comments'] = "Missing END_REM"
             return_dict['error_line_number_starting_from_1'] = key
-            return_dict['error_line_str'] = ""
-            return_dict['error_source_fn'] = find_source_fn(program_listing, key)
+            return_dict['error_source_fn'], return_dict['error_line_str'] = find_block_start(program_listing, key)
             return return_dict
 
     for key in strlen_block_table:
@@ -672,8 +689,7 @@ def single_pass(program_listing, define_dict):
             return_dict['is_success'] = False
             return_dict['comments'] = "Missing END_STRINGLN"
             return_dict['error_line_number_starting_from_1'] = key
-            return_dict['error_line_str'] = ""
-            return_dict['error_source_fn'] = find_source_fn(program_listing, key)
+            return_dict['error_source_fn'], return_dict['error_line_str'] = find_block_start(program_listing, key)
             return return_dict
 
     for key in str_block_table:
@@ -681,8 +697,7 @@ def single_pass(program_listing, define_dict):
             return_dict['is_success'] = False
             return_dict['comments'] = "Missing END_STRING"
             return_dict['error_line_number_starting_from_1'] = key
-            return_dict['error_line_str'] = ""
-            return_dict['error_source_fn'] = find_source_fn(program_listing, key)
+            return_dict['error_source_fn'], return_dict['error_line_str'] = find_block_start(program_listing, key)
             return return_dict
     # ----------
 
@@ -765,10 +780,11 @@ def run_all(program_listing, import_name_to_line_obj_dict=None):
         else:
             line_obj.content = line_obj.content.lstrip(' \t')
 
-        if len(line_obj.content) == 0:
+        # a block line starts with its command here, so whitespace in it is kept
+        if len(line_obj.content.strip()) == 0:
             continue
 
-        first_word = line_obj.content.split(" ")[0]
+        first_word = get_first_word(line_obj.content)
         
         imp_result, imported_lineobj_list = get_import_lineobjs(first_word, import_name_to_line_obj_dict, already_imported_header_set)
         if imp_result == import_result.ALREADY_IMPORTED:
@@ -792,7 +808,7 @@ def run_all(program_listing, import_name_to_line_obj_dict=None):
     for line_obj in program_listing:
         # remove leading space and tabs
         line_obj.content = line_obj.content.lstrip(" \t")
-        first_word = line_obj.content.split(" ")[0]
+        first_word = get_first_word(line_obj.content)
         # remove single-line comments 
         if first_word == kw_REM or first_word.startswith(kw_C_COMMENT):
             continue
@@ -813,10 +829,13 @@ def run_all(program_listing, import_name_to_line_obj_dict=None):
             rdict['is_success'] = False
             rdict['comments'] = "Missing profile name"
             rdict['error_line_number_starting_from_1'] = line_obj.orig_lnum_sf1
-            rdict['error_line_str'] = line_obj.content
+            rdict['error_line_str'] = line_obj.orig_content
             rdict['error_source_fn'] = line_obj.source_fn
             return rdict
         line_obj.content = line_obj.content.lstrip(" \t")
+        # B164: special whitespace can be all that is left without the comment
+        if len(line_obj.content.strip()) == 0:
+            continue
         new_program_listing.append(line_obj)
 
     program_listing = new_program_listing
@@ -844,11 +863,11 @@ def run_all(program_listing, import_name_to_line_obj_dict=None):
         line_number_starting_from_1 = line_obj.orig_lnum_sf1
         this_line = line_obj.content.lstrip(' \t')
         rdict['error_line_number_starting_from_1'] = line_number_starting_from_1
-        rdict['error_line_str'] = this_line
+        rdict['error_line_str'] = line_obj.orig_content
         rdict['error_source_fn'] = line_obj.source_fn
         if len(this_line) == 0:
             continue
-        first_word = this_line.split(" ")[0]
+        first_word = get_first_word(this_line)
         if needs_rstrip(first_word):
             line_obj.content = this_line.rstrip(" \t")
         if first_word != kw_DEFINE:
@@ -876,7 +895,7 @@ def run_all(program_listing, import_name_to_line_obj_dict=None):
         elif this_line.startswith(kw_LOOP):
             presult, pcomment, value = check_loop(this_line)
             if needs_end_if:
-                second_pass_program_listing.append(ds_line(kw_END_IF, line_number_starting_from_1, source_fn=line_obj.source_fn))
+                second_pass_program_listing.append(ds_line(kw_END_IF, line_number_starting_from_1, source_fn=line_obj.source_fn, orig_content=line_obj.orig_content))
             loop_str = f'{kw_IF} _KEYPRESS_COUNT % _LOOP_SIZE == {value}'
             second_pass_program_listing.append(ds_line(loop_str, line_number_starting_from_1, source_fn=line_obj.source_fn, orig_content=line_obj.orig_content))
             needs_end_if = True
@@ -884,13 +903,13 @@ def run_all(program_listing, import_name_to_line_obj_dict=None):
             second_pass_program_listing.append(line_obj)
         
     if needs_end_if:
-        second_pass_program_listing.append(ds_line(kw_END_IF, line_number_starting_from_1, source_fn=line_obj.source_fn))
+        second_pass_program_listing.append(ds_line(kw_END_IF, line_number_starting_from_1, source_fn=line_obj.source_fn, orig_content=line_obj.orig_content))
 
     # -----------------
 
     new_program_listing = []
     for line_obj in second_pass_program_listing:
-        first_word = line_obj.content.split(" ")[0]
+        first_word = get_first_word(line_obj.content)
         # Expand key combos
         if first_word in ds_hid_keyname_dict.keys():
             parse_result, comments, new_lines = parse_combo(line_obj)
@@ -898,7 +917,7 @@ def run_all(program_listing, import_name_to_line_obj_dict=None):
                 rdict['is_success'] = False
                 rdict['comments'] = comments
                 rdict['error_line_number_starting_from_1'] = line_obj.orig_lnum_sf1
-                rdict['error_line_str'] = line_obj.content
+                rdict['error_line_str'] = line_obj.orig_content
                 rdict['error_source_fn'] = line_obj.source_fn
                 return rdict
             new_program_listing += new_lines
@@ -930,8 +949,14 @@ def preprocess_import_str_dict(import_str_dict):
             continue
         # after run_all(), DEFINEs would have been replaced. This add them back to be included in other scripts.
         user_define_dict = {k:v for k, v in rdict['define_dict'].items() if k not in get_default_def_dict()}
+        define_lines = find_define_lines(lineobj_list)
         for defkey in user_define_dict:
             user_def_lineobj = ds_line(f'DEFINE {defkey} {user_define_dict[defkey]}', orig_lnum_sf1=1, source_fn=key)
+            # B165 fix: an error on it names the import's line with the DEFINE, not line 1.
+            # Without a match it stays on line 1: a KeyError here would fail every script.
+            if defkey in define_lines:
+                user_def_lineobj.orig_lnum_sf1 = define_lines[defkey].orig_lnum_sf1
+                user_def_lineobj.orig_content = define_lines[defkey].orig_content
             lineobj_list.insert(0, user_def_lineobj)
             rdict["dspp_listing_with_indent_level"].insert(0, user_def_lineobj)
         preprocessed_import_lineobj_dict[key] = rdict["dspp_listing_with_indent_level"]
