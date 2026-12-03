@@ -605,6 +605,19 @@ def parser_error_comment(msg: str) -> str:
         return PARSER_ONLY_ERROR
     return msg
 
+def syntax_error_result(e: SyntaxError, source: str, rdict: dict) -> compile_result:
+    """The result for an error Python finds in the transpiled text, with the user's line."""
+    error_line_obj = get_ds_line_obj_from_py_lnumsf1(rdict, e.lineno)
+    return compile_result(
+        is_success = False,
+        error_comment = dsvm_ds2py.map_line_reference(parser_error_comment(e.msg), source, error_line_obj, rdict),
+        error_line_number_starting_from_1=get_orig_ds_lnumsf1_from_py_lnumsf1(rdict, e.lineno, onerr=0),
+        # B64 fix: the user's line; e.text is the transpiled Python line, used only if
+        # no line matches (a bare CR inside a line shifts Python's line numbers)
+        error_line_str = ((e.text or '') if error_line_obj is None else error_line_obj.orig_content).rstrip('\r\n'),
+        error_source_fn = '' if error_line_obj is None else error_line_obj.source_fn,
+    )
+
 def make_dsb_with_exception(program_listing, should_print=False, remove_unused_func=True, import_name_to_line_obj_dict=None):
     return _make_dsb(program_listing, should_print, remove_unused_func, import_name_to_line_obj_dict, {})
 
@@ -643,24 +656,18 @@ def _make_dsb(program_listing: list, should_print: bool, remove_unused_func: boo
         my_tree = ast.parse(source, mode="exec")
         my_tree = dsvm_optimizer.optimize_ast(my_tree, remove_unused_func)
     except SyntaxError as e:
-        error_line_obj = get_ds_line_obj_from_py_lnumsf1(rdict, e.lineno)
-        comp_result = compile_result(
-            is_success = False,
-            error_comment = parser_error_comment(e.msg),
-            error_line_number_starting_from_1=get_orig_ds_lnumsf1_from_py_lnumsf1(rdict, e.lineno, onerr=0),
-            # B64 fix: the user's line; e.text is the transpiled Python line, used only if
-            # no line matches (a bare CR inside a line shifts Python's line numbers)
-            error_line_str = ((e.text or '') if error_line_obj is None else error_line_obj.orig_content).rstrip('\r\n'),
-            error_source_fn = '' if error_line_obj is None else error_line_obj.source_fn,
-        )
-        return comp_result
+        return syntax_error_result(e, source, rdict)
     if should_print:
         save_lines_to_file(post_pp_listing, "pgmlst0_preprocessed.txt")
         save_lines_to_file(pyout, "pgmlst1_unoptimized.py")
         optimized_filename = "pgmlst2_optimized.py"
         with open(optimized_filename, "w") as file:
             file.write(ast.unparse(my_tree))
-    symtable_root = symtable.symtable(source, filename="ds2py", compile_type="exec")
+    # B162 fix: `global a` or `nonlocal a` can parse and fail only here
+    try:
+        symtable_root = symtable.symtable(source, filename="ds2py", compile_type="exec")
+    except SyntaxError as e:
+        return syntax_error_result(e, source, rdict)
     rdict["root_assembly_list"] = []
     rdict["root_assembly_list"].append(dsvm_instruction(OP_VMVER, payload=DS_VM_VERSION))
     rdict["symtable_root"] = symtable_root
@@ -697,7 +704,7 @@ def make_dsb_no_exception(program_listing, should_print=False, remove_unused_fun
             is_success=False,
             error_comment=str(e),
             error_line_number_starting_from_1=e.line_obj.orig_lnum_sf1,
-            error_line_str=e.line_obj.content,
+            error_line_str=e.line_obj.orig_content,
             error_source_fn=e.line_obj.source_fn,
         )
     except Exception as e:
