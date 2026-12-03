@@ -511,7 +511,8 @@ def single_pass(program_listing, define_dict):
     for line_obj in program_listing:
         line_number_starting_from_1 = line_obj.orig_lnum_sf1
         this_line = line_obj.content.lstrip(' \t')
-        if len(this_line) == 0:
+        # B164 fix: a line of only special whitespace (no-break space, form feed) is empty too
+        if len(this_line.strip()) == 0:
             continue
         first_word = this_line.split()[0]
         if needs_rstrip(first_word):
@@ -768,7 +769,8 @@ def run_all(program_listing, import_name_to_line_obj_dict=None):
         else:
             line_obj.content = line_obj.content.lstrip(' \t')
 
-        if len(line_obj.content) == 0:
+        # a block line starts with its command here, so whitespace in it is kept
+        if len(line_obj.content.strip()) == 0:
             continue
 
         first_word = line_obj.content.split(" ")[0]
@@ -820,6 +822,9 @@ def run_all(program_listing, import_name_to_line_obj_dict=None):
             rdict['error_source_fn'] = line_obj.source_fn
             return rdict
         line_obj.content = line_obj.content.lstrip(" \t")
+        # B164: special whitespace can be all that is left without the comment
+        if len(line_obj.content.strip()) == 0:
+            continue
         new_program_listing.append(line_obj)
 
     program_listing = new_program_listing
