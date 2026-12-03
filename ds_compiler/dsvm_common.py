@@ -2,6 +2,7 @@ from enum import IntEnum
 from dataclasses import dataclass
 import struct
 import keyword
+import re
 import uuid
 import logging
 
@@ -872,6 +873,14 @@ def get_orig_ds_lnumsf1_from_py_lnumsf1(rdict, this_pylnum_sf1, onerr=None):
 
 notequal_str = "!="
 uuid_placeholder_str = str(uuid.uuid4())
+
+def get_else_if_rest(pgm_line: str) -> str | None:
+    """
+    What follows ELSE IF on the line, None on any other line.
+    B168, B169 fix: the one place that decides whether a line is an ELSE IF.
+    """
+    match = re.match(r'ELSE[ \t]IF(.*)', pgm_line, re.DOTALL)
+    return None if match is None else match.group(1)
 
 def replace_operators(this_line):
     if this_line.lstrip().startswith(kw_DEFINE):
