@@ -37,14 +37,21 @@ def replace_DEFINE_once(pgm_line, def_dict):
 # doubles the line at every step; no line this much longer fits in a .dsb.
 MAX_DEFINE_GROWTH = 1_000_000
 
-def replace_DEFINE(source, def_dict):
+class RecursiveDefineError(ValueError):
+    """The DEFINEs on line_obj never stop expanding."""
+
+    def __init__(self, line_obj: ds_line) -> None:
+        super().__init__('Recursive DEFINE')
+        self.line_obj = line_obj
+
+def replace_defines(source: str, def_dict: dict, line_obj: ds_line) -> str:
     max_length = len(source) + MAX_DEFINE_GROWTH
     last_source = ""
     iterations = 0
     max_iterations = max(512, len(def_dict)*2)
     while last_source != source:
         if iterations > max_iterations or len(source) > max_length:
-            raise ValueError("Recursive DEFINE")
+            raise RecursiveDefineError(line_obj)
         last_source = source
         source = replace_DEFINE_once(source, def_dict)
         iterations += 1
@@ -508,7 +515,7 @@ def single_pass(program_listing, define_dict):
         error_line_obj = line_obj
 
         if first_word != kw_DEFINE:
-            this_line = replace_DEFINE(this_line, define_dict)
+            this_line = replace_defines(this_line, define_dict, line_obj)
             first_word = this_line.split()[0]
 
         if first_word == kw_END_REM:
@@ -845,7 +852,7 @@ def run_all(program_listing, import_name_to_line_obj_dict=None):
         if needs_rstrip(first_word):
             line_obj.content = this_line.rstrip(" \t")
         if first_word != kw_DEFINE:
-                line_obj.content = replace_DEFINE(this_line, all_def_dict)
+                line_obj.content = replace_defines(this_line, all_def_dict, line_obj)
         else:
             continue
         this_line = line_obj.content.lstrip(' \t')
@@ -909,7 +916,12 @@ def preprocess_import_str_dict(import_str_dict):
     preprocessed_import_lineobj_dict = {}
     for key in import_str_dict:
         lineobj_list = make_list_of_ds_line_obj_from_str_listing(import_str_dict[key], key)
-        rdict = run_all(lineobj_list)
+        # A recursive DEFINE raises: it takes the same way out as B53 below.
+        try:
+            rdict = run_all(lineobj_list)
+        except RecursiveDefineError:
+            preprocessed_import_lineobj_dict[key] = lineobj_list
+            continue
         # B53 (fixed): run_all() sets define_dict only on success. On failure keep the
         # import's own lines so a script that imports them reports the error;
         # scripts that do not import them still compile.

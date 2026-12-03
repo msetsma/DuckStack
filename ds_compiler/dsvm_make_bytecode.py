@@ -690,6 +690,14 @@ def make_dsb_no_exception(program_listing, should_print=False, remove_unused_fun
     ctx_holder = {}
     try:
         return _make_dsb(program_listing, should_print, remove_unused_func, import_name_to_line_obj_dict, ctx_holder)
+    except dsvm_preprocessor.RecursiveDefineError as e:
+        return compile_result(
+            is_success=False,
+            error_comment=str(e),
+            error_line_number_starting_from_1=e.line_obj.orig_lnum_sf1,
+            error_line_str=e.line_obj.content,
+            error_source_fn=e.line_obj.source_fn,
+        )
     except Exception as e:
         _logger.debug('MDNE: %s', traceback.format_exc())
         # B28 fix: the line comes from this compile's own state; an exception
