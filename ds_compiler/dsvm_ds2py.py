@@ -125,7 +125,8 @@ def ensure_valid_python_blocks(lines):
                     content='pass', 
                     orig_lnum_sf1=line.orig_lnum_sf1, 
                     indent_lvl=current_indent + 1,
-                    source_fn=line.source_fn
+                    source_fn=line.source_fn,
+                    orig_content=line.orig_content
                 )
                 fixed_lines.append(pass_line)
                 
