@@ -410,10 +410,10 @@ def split_str_cmd(kw_type, line_obj):
         return [line_obj]
     kw_list = []
     for item in split_string(str_content):
-        new_obj = ds_line(content=f'{kw_STRING} {item}', orig_lnum_sf1=line_obj.orig_lnum_sf1, source_fn=line_obj.source_fn)
+        new_obj = ds_line(content=f'{kw_STRING} {item}', orig_lnum_sf1=line_obj.orig_lnum_sf1, source_fn=line_obj.source_fn, orig_content=line_obj.orig_content)
         kw_list.append(new_obj)
     if kw_type == kw_STRINGLN:
-        new_obj = ds_line(content=f'{kw_ENTER}', orig_lnum_sf1=line_obj.orig_lnum_sf1, source_fn=line_obj.source_fn)
+        new_obj = ds_line(content=f'{kw_ENTER}', orig_lnum_sf1=line_obj.orig_lnum_sf1, source_fn=line_obj.source_fn, orig_content=line_obj.orig_content)
         kw_list.append(new_obj)
     return kw_list
 
@@ -836,9 +836,9 @@ def run_all(program_listing, import_name_to_line_obj_dict=None):
         epilogue |= 0x1
 
     if epilogue != 0:
-        second_pass_program_listing.append(ds_line(content=f"_EPILOGUE_ACTIONS = {epilogue}"))
+        second_pass_program_listing.append(ds_line(content=f'_EPILOGUE_ACTIONS = {epilogue}', orig_content=''))
     if rdict['loop_size'] is not None:
-        second_pass_program_listing.append(ds_line(content=f"_LOOP_SIZE = {rdict['loop_size']+1}"))
+        second_pass_program_listing.append(ds_line(content=f"_LOOP_SIZE = {rdict['loop_size']+1}", orig_content=''))
     
     for line_obj in program_listing:
         line_number_starting_from_1 = line_obj.orig_lnum_sf1
@@ -878,7 +878,7 @@ def run_all(program_listing, import_name_to_line_obj_dict=None):
             if needs_end_if:
                 second_pass_program_listing.append(ds_line(kw_END_IF, line_number_starting_from_1, source_fn=line_obj.source_fn))
             loop_str = f'{kw_IF} _KEYPRESS_COUNT % _LOOP_SIZE == {value}'
-            second_pass_program_listing.append(ds_line(loop_str, line_number_starting_from_1, source_fn=line_obj.source_fn))
+            second_pass_program_listing.append(ds_line(loop_str, line_number_starting_from_1, source_fn=line_obj.source_fn, orig_content=line_obj.orig_content))
             needs_end_if = True
         else:
             second_pass_program_listing.append(line_obj)

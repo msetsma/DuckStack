@@ -1,7 +1,7 @@
 import sys
 from dsvm_common import *
 from dsvm_common import get_ds_line_obj_from_py_lnumsf1
-from dsvm_common import compile_result, get_orig_ds_line_from_orig_ds_lnum_sf1
+from dsvm_common import compile_result
 import dsvm_preprocessor
 import dsvm_ds2py
 import ast
@@ -648,7 +648,9 @@ def _make_dsb(program_listing: list, should_print: bool, remove_unused_func: boo
             is_success = False,
             error_comment = parser_error_comment(e.msg),
             error_line_number_starting_from_1=get_orig_ds_lnumsf1_from_py_lnumsf1(rdict, e.lineno, onerr=0),
-            error_line_str = (e.text or '').rstrip('\r\n'),
+            # B64 fix: the user's line; e.text is the transpiled Python line, used only if
+            # no line matches (a bare CR inside a line shifts Python's line numbers)
+            error_line_str = ((e.text or '') if error_line_obj is None else error_line_obj.orig_content).rstrip('\r\n'),
             error_source_fn = '' if error_line_obj is None else error_line_obj.source_fn,
         )
         return comp_result
@@ -707,7 +709,9 @@ def make_dsb_no_exception(program_listing, should_print=False, remove_unused_fun
             is_success=False,
             error_comment = str(e),
             error_line_number_starting_from_1 = ctx_dict.get('latest_orig_ds_lnum_sf1', 0),
-            error_line_str = get_orig_ds_line_from_orig_ds_lnum_sf1(ctx_dict, ctx_dict.get('latest_orig_ds_lnum_sf1', '')),
+            # B64 fix: not looked up by number in the script, where the negative number
+            # of an imported line found an unrelated line
+            error_line_str = ctx_dict.get('latest_orig_ds_line', ''),
             error_source_fn = ctx_dict.get('latest_source_fn', ''),
         )
         return comp_result
