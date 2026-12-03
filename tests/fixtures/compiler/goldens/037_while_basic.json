@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff02000c0400f00013050200f022062000012200480d0200f0260400f0070700000b1f00f01f00",
+    "dsb_size": 39,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff02000c0400f00013050200f022062000012200480d0200f0260400f0070700000b1f00f01f00",
+    "dsb_size": 39,
+    "is_success": true
+  },
+  "script": "037_while_basic.txt"
+}

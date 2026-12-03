@@ -1,0 +1,4 @@
+FUN a()
+FUN b()
+END_FUN
+END_FUN

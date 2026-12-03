@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff02000d0400f013020404f00d0200f020062a0013020204f020062400012c004807290000012f004800000b6162006100",
+    "dsb_size": 49,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff02000d0400f013020404f00d0200f020062a0013020204f020062400012c004807290000012f004800000b6162006100",
+    "dsb_size": 49,
+    "is_success": true
+  },
+  "script": "036_if_nested.txt"
+}

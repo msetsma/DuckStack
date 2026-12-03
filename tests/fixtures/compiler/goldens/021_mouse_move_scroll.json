@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff020013030400f0130a3e130a440c0200f044137f137f3e4413050c4313023e13024313033e0c430b",
+    "dsb_size": 41,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff020013030400f0130a3e130a440c0200f044137f137f3e4413050c4313023e13024313033e0c430b",
+    "dsb_size": 41,
+    "is_success": true
+  },
+  "script": "021_mouse_move_scroll.txt"
+}

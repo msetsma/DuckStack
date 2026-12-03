@@ -1,0 +1,25 @@
+VAR a = 0
+VAR b = 0
+VAR c = 0
+WHILE a < 3
+    a = a + 1
+    WHILE b < 3
+        b = b + 1
+        WHILE c < 3
+            c = c + 1
+            IF c == 2 THEN
+                CONTINUE
+            END_IF
+            LBREAK
+        END_WHILE
+        IF b == 2 THEN
+            CONTINUE
+        END_IF
+        LBREAK
+    END_WHILE
+    IF a == 2 THEN
+        CONTINUE
+    END_IF
+    LBREAK
+END_WHILE
+STRING done

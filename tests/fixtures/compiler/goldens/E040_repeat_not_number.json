@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "Invalid REPEAT count",
+    "error_line": 2,
+    "error_line_str": "REPEAT abc",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "Invalid REPEAT count",
+    "error_line": 2,
+    "error_line_str": "REPEAT abc",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E040_repeat_not_number.txt"
+}

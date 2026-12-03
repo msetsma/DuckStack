@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff02000b",
+    "dsb_size": 4,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff02000b",
+    "dsb_size": 4,
+    "is_success": true
+  },
+  "script": "078_empty_script.txt"
+}

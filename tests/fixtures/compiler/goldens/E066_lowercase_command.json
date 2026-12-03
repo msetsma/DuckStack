@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "Unknown command or invalid syntax",
+    "error_line": 1,
+    "error_line_str": "string lowercase is a name",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "Unknown command or invalid syntax",
+    "error_line": 1,
+    "error_line_str": "string lowercase is a name",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E066_lowercase_command.txt"
+}

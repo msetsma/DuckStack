@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff02000d0400f00d0200f02006130001200048000200f0061e0001240048000b6f6e650074727574687900",
+    "dsb_size": 43,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff02000d0400f00d0200f02006130001200048000200f0061e0001240048000b6f6e650074727574687900",
+    "dsb_size": 43,
+    "is_success": true
+  },
+  "script": "033_if_simple.txt"
+}

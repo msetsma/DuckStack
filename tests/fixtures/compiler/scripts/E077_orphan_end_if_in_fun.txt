@@ -1,0 +1,3 @@
+FUN f()
+END_IF
+END_FUN

@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff0200010c0049011200490b616c7068610020206265746100",
+    "dsb_size": 25,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff0200010c0049011200490b616c7068610020206265746100",
+    "dsb_size": 25,
+    "is_success": true
+  },
+  "script": "065_stringln_block.txt"
+}

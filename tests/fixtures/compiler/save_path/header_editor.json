@@ -1,0 +1,18 @@
+{
+  "fixture_header": {
+    "dsb_hex": "ff02000b00011f00480c0a000000080100030800030400260f05fcff0a020068656c6c6f2066726f6d2068656164657200",
+    "dsb_size": 49,
+    "is_success": true
+  },
+  "global_header": {
+    "dsb_hex": "ff02000d0400f00b000200f00a0000",
+    "dsb_size": 15,
+    "is_success": true
+  },
+  "header_using_stdlib": {
+    "error_comment": "Unknown symbol \"USE_STDLIB\"",
+    "error_line": 1,
+    "error_line_str": "USE_STDLIB",
+    "is_success": false
+  }
+}

@@ -1,0 +1,512 @@
+{
+  "OP_ADD": {
+    "code": 38,
+    "length": 1,
+    "name": "ADD",
+    "virtual": false
+  },
+  "OP_ALLOC": {
+    "code": 8,
+    "length": 3,
+    "name": "ALLOC",
+    "virtual": false
+  },
+  "OP_BCLR": {
+    "code": 82,
+    "length": 1,
+    "name": "BCLR",
+    "virtual": false
+  },
+  "OP_BITAND": {
+    "code": 48,
+    "length": 1,
+    "name": "BITAND",
+    "virtual": false
+  },
+  "OP_BITINV": {
+    "code": 60,
+    "length": 1,
+    "name": "BITINV",
+    "virtual": false
+  },
+  "OP_BITOR": {
+    "code": 46,
+    "length": 1,
+    "name": "BITOR",
+    "virtual": false
+  },
+  "OP_BITXOR": {
+    "code": 47,
+    "length": 1,
+    "name": "BITXOR",
+    "virtual": false
+  },
+  "OP_BRZ": {
+    "code": 6,
+    "length": 3,
+    "name": "BRZ",
+    "virtual": false
+  },
+  "OP_CALL": {
+    "code": 9,
+    "length": 3,
+    "name": "CALL",
+    "virtual": false
+  },
+  "OP_DELAY": {
+    "code": 64,
+    "length": 1,
+    "name": "DELAY",
+    "virtual": false
+  },
+  "OP_DIV": {
+    "code": 41,
+    "length": 1,
+    "name": "DIV",
+    "virtual": false
+  },
+  "OP_DROP": {
+    "code": 14,
+    "length": 1,
+    "name": "DROP",
+    "virtual": false
+  },
+  "OP_DUP": {
+    "code": 15,
+    "length": 1,
+    "name": "DUP",
+    "virtual": false
+  },
+  "OP_EQ": {
+    "code": 32,
+    "length": 1,
+    "name": "EQ",
+    "virtual": false
+  },
+  "OP_GOTOP": {
+    "code": 84,
+    "length": 1,
+    "name": "GOTOP",
+    "virtual": false
+  },
+  "OP_GT": {
+    "code": 36,
+    "length": 1,
+    "name": "GT",
+    "virtual": false
+  },
+  "OP_GTE": {
+    "code": 37,
+    "length": 1,
+    "name": "GTE",
+    "virtual": false
+  },
+  "OP_HALT": {
+    "code": 11,
+    "length": 1,
+    "name": "HALT",
+    "virtual": false
+  },
+  "OP_HCF": {
+    "code": 129,
+    "length": 0,
+    "name": "HCF",
+    "virtual": true
+  },
+  "OP_HIDTX": {
+    "code": 88,
+    "length": 1,
+    "name": "HIDTX",
+    "virtual": false
+  },
+  "OP_JMP": {
+    "code": 7,
+    "length": 3,
+    "name": "JMP",
+    "virtual": false
+  },
+  "OP_KDOWN": {
+    "code": 65,
+    "length": 1,
+    "name": "KDOWN",
+    "virtual": false
+  },
+  "OP_KUP": {
+    "code": 66,
+    "length": 1,
+    "name": "KUP",
+    "virtual": false
+  },
+  "OP_LOGIAND": {
+    "code": 49,
+    "length": 1,
+    "name": "LOGIAND",
+    "virtual": false
+  },
+  "OP_LOGINOT": {
+    "code": 61,
+    "length": 1,
+    "name": "LOGINOT",
+    "virtual": false
+  },
+  "OP_LOGIOR": {
+    "code": 50,
+    "length": 1,
+    "name": "LOGIOR",
+    "virtual": false
+  },
+  "OP_LSHIFT": {
+    "code": 44,
+    "length": 1,
+    "name": "LSL",
+    "virtual": false
+  },
+  "OP_LSR": {
+    "code": 57,
+    "length": 1,
+    "name": "LSR",
+    "virtual": false
+  },
+  "OP_LT": {
+    "code": 34,
+    "length": 1,
+    "name": "LT",
+    "virtual": false
+  },
+  "OP_LTE": {
+    "code": 35,
+    "length": 1,
+    "name": "LTE",
+    "virtual": false
+  },
+  "OP_MMOV": {
+    "code": 68,
+    "length": 1,
+    "name": "MMOV",
+    "virtual": false
+  },
+  "OP_MOD": {
+    "code": 42,
+    "length": 1,
+    "name": "MOD",
+    "virtual": false
+  },
+  "OP_MSCL": {
+    "code": 67,
+    "length": 1,
+    "name": "MSCL",
+    "virtual": false
+  },
+  "OP_MULT": {
+    "code": 40,
+    "length": 1,
+    "name": "MULT",
+    "virtual": false
+  },
+  "OP_NOP": {
+    "code": 0,
+    "length": 1,
+    "name": "NOP",
+    "virtual": false
+  },
+  "OP_NOTEQ": {
+    "code": 33,
+    "length": 1,
+    "name": "NOTEQ",
+    "virtual": false
+  },
+  "OP_OLED_CIRC": {
+    "code": 81,
+    "length": 1,
+    "name": "OLED_CIRC",
+    "virtual": false
+  },
+  "OP_OLED_CLR": {
+    "code": 77,
+    "length": 1,
+    "name": "OLED_CLR",
+    "virtual": false
+  },
+  "OP_OLED_CUSR": {
+    "code": 74,
+    "length": 1,
+    "name": "OLED_CUSR",
+    "virtual": false
+  },
+  "OP_OLED_LINE": {
+    "code": 79,
+    "length": 1,
+    "name": "OLED_LINE",
+    "virtual": false
+  },
+  "OP_OLED_PRNT": {
+    "code": 75,
+    "length": 1,
+    "name": "OLED_PRNT",
+    "virtual": false
+  },
+  "OP_OLED_RECT": {
+    "code": 80,
+    "length": 1,
+    "name": "OLED_RECT",
+    "virtual": false
+  },
+  "OP_OLED_REST": {
+    "code": 78,
+    "length": 1,
+    "name": "OLED_REST",
+    "virtual": false
+  },
+  "OP_OLED_UPDE": {
+    "code": 76,
+    "length": 1,
+    "name": "OLED_UPDE",
+    "virtual": false
+  },
+  "OP_PEEK16": {
+    "code": 26,
+    "length": 1,
+    "name": "PEEK16",
+    "virtual": false
+  },
+  "OP_PEEK32": {
+    "code": 28,
+    "length": 1,
+    "name": "PEEK32",
+    "virtual": false
+  },
+  "OP_PEEK8": {
+    "code": 24,
+    "length": 1,
+    "name": "PEEK8",
+    "virtual": false
+  },
+  "OP_PEEKU16": {
+    "code": 27,
+    "length": 1,
+    "name": "PEEKU16",
+    "virtual": false
+  },
+  "OP_PEEKU8": {
+    "code": 25,
+    "length": 1,
+    "name": "PEEKU8",
+    "virtual": false
+  },
+  "OP_POKE16": {
+    "code": 30,
+    "length": 1,
+    "name": "POKE16",
+    "virtual": false
+  },
+  "OP_POKE32": {
+    "code": 31,
+    "length": 1,
+    "name": "POKE32",
+    "virtual": false
+  },
+  "OP_POKE8": {
+    "code": 29,
+    "length": 1,
+    "name": "POKE8",
+    "virtual": false
+  },
+  "OP_POPI": {
+    "code": 4,
+    "length": 3,
+    "name": "POPI",
+    "virtual": false
+  },
+  "OP_POPR": {
+    "code": 5,
+    "length": 3,
+    "name": "POPR",
+    "virtual": false
+  },
+  "OP_POW": {
+    "code": 43,
+    "length": 1,
+    "name": "POW",
+    "virtual": false
+  },
+  "OP_PUSH0": {
+    "code": 12,
+    "length": 1,
+    "name": "PUSH0",
+    "virtual": false
+  },
+  "OP_PUSH1": {
+    "code": 13,
+    "length": 1,
+    "name": "PUSH1",
+    "virtual": false
+  },
+  "OP_PUSHC16": {
+    "code": 1,
+    "length": 3,
+    "name": "PUSHC16",
+    "virtual": false
+  },
+  "OP_PUSHC32": {
+    "code": 18,
+    "length": 5,
+    "name": "PUSHC32",
+    "virtual": false
+  },
+  "OP_PUSHC8": {
+    "code": 19,
+    "length": 2,
+    "name": "PUSHC8",
+    "virtual": false
+  },
+  "OP_PUSHI": {
+    "code": 2,
+    "length": 3,
+    "name": "PUSHI",
+    "virtual": false
+  },
+  "OP_PUSHR": {
+    "code": 3,
+    "length": 3,
+    "name": "PUSHR",
+    "virtual": false
+  },
+  "OP_PUSHSTR": {
+    "code": 128,
+    "length": 3,
+    "name": "PUSHSTR",
+    "virtual": true
+  },
+  "OP_PUTS": {
+    "code": 87,
+    "length": 1,
+    "name": "PUTS",
+    "virtual": false
+  },
+  "OP_RANDCHR": {
+    "code": 86,
+    "length": 1,
+    "name": "RANDCHR",
+    "virtual": false
+  },
+  "OP_RANDINT": {
+    "code": 16,
+    "length": 1,
+    "name": "RANDINT",
+    "virtual": false
+  },
+  "OP_RANDUINT": {
+    "code": 17,
+    "length": 1,
+    "name": "RANDUINT",
+    "virtual": false
+  },
+  "OP_RET": {
+    "code": 10,
+    "length": 3,
+    "name": "RET",
+    "virtual": false
+  },
+  "OP_RSHIFT": {
+    "code": 45,
+    "length": 1,
+    "name": "ASR",
+    "virtual": false
+  },
+  "OP_SKIPP": {
+    "code": 83,
+    "length": 1,
+    "name": "SKIPP",
+    "virtual": false
+  },
+  "OP_SLEEP": {
+    "code": 85,
+    "length": 1,
+    "name": "SLEEP",
+    "virtual": false
+  },
+  "OP_STR": {
+    "code": 72,
+    "length": 1,
+    "name": "STR",
+    "virtual": false
+  },
+  "OP_STRLN": {
+    "code": 73,
+    "length": 1,
+    "name": "STRLN",
+    "virtual": false
+  },
+  "OP_SUB": {
+    "code": 39,
+    "length": 1,
+    "name": "SUB",
+    "virtual": false
+  },
+  "OP_SWCC": {
+    "code": 70,
+    "length": 1,
+    "name": "SWCC",
+    "virtual": false
+  },
+  "OP_SWCF": {
+    "code": 69,
+    "length": 1,
+    "name": "SWCF",
+    "virtual": false
+  },
+  "OP_SWCR": {
+    "code": 71,
+    "length": 1,
+    "name": "SWCR",
+    "virtual": false
+  },
+  "OP_UDIV": {
+    "code": 55,
+    "length": 1,
+    "name": "UDIV",
+    "virtual": false
+  },
+  "OP_UGT": {
+    "code": 53,
+    "length": 1,
+    "name": "UGT",
+    "virtual": false
+  },
+  "OP_UGTE": {
+    "code": 54,
+    "length": 1,
+    "name": "UGTE",
+    "virtual": false
+  },
+  "OP_ULT": {
+    "code": 51,
+    "length": 1,
+    "name": "ULT",
+    "virtual": false
+  },
+  "OP_ULTE": {
+    "code": 52,
+    "length": 1,
+    "name": "ULTE",
+    "virtual": false
+  },
+  "OP_UMOD": {
+    "code": 56,
+    "length": 1,
+    "name": "UMOD",
+    "virtual": false
+  },
+  "OP_USUB": {
+    "code": 62,
+    "length": 1,
+    "name": "USUB",
+    "virtual": false
+  },
+  "OP_VMVER": {
+    "code": 255,
+    "length": 3,
+    "name": "VMVER",
+    "virtual": false
+  }
+}

@@ -1,0 +1,3 @@
+DEFINE A B
+DEFINE B A
+VAR x = A

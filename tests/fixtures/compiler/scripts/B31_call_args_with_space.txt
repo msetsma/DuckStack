@@ -1,0 +1,4 @@
+FUN add(a, b)
+    RETURN a + b
+END_FUN
+DELAY add(5, 5)

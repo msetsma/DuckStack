@@ -1,0 +1,4 @@
+FUN f()
+    y = 2
+END_FUN
+f()

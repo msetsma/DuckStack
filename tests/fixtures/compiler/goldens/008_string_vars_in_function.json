@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff020013020d090b000e0b000801000308000304002605fcff012100480c0a0200613d1e04001e20623d1e080025641e206c6f633d1efcff1e00",
+    "dsb_size": 58,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff020013020d090b000e0b000801000308000304002605fcff012100480c0a0200613d1e04001e20623d1e080025641e206c6f633d1efcff1e00",
+    "dsb_size": 58,
+    "is_success": true
+  },
+  "script": "008_string_vars_in_function.txt"
+}

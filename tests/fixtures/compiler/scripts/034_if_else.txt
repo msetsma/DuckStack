@@ -1,0 +1,6 @@
+VAR x = 2
+IF x == 1 THEN
+    STRING one
+ELSE
+    STRING other
+END_IF

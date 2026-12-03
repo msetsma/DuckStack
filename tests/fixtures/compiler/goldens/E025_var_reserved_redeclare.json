@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "Re-declaration of reserved variable",
+    "error_line": 1,
+    "error_line_str": "VAR _TIME_MS = 1",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "Re-declaration of reserved variable",
+    "error_line": 1,
+    "error_line_str": "VAR _TIME_MS = 1",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E025_var_reserved_redeclare.txt"
+}

@@ -1,0 +1,9 @@
+VAR a = 0
+VAR b = 0
+WHILE a < 3
+    WHILE b < 2
+        b = b + 1
+    END_WHILE
+    LBREAK
+END_WHILE
+STRING done

@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "BREAK outside WHILE",
+    "error_line": 1,
+    "error_line_str": "LBREAK",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "BREAK outside WHILE",
+    "error_line": 1,
+    "error_line_str": "LBREAK",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E009_break_outside_while.txt"
+}

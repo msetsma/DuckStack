@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "error_comment": "Too many user-declared global variables",
+    "error_line": 257,
+    "error_line_str": "VAR v256 = 256",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "exception": "ValueError",
+    "message": "Too many user-declared global variables"
+  },
+  "script": "E058_too_many_globals.txt"
+}

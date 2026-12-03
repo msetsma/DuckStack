@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "error_comment": "Unsupported Constant: xy",
+    "error_line": 1,
+    "error_line_str": "VAR a = 'xy'",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "exception": "ValueError",
+    "message": "Unsupported Constant: xy"
+  },
+  "script": "E051_string_literal_constant.txt"
+}

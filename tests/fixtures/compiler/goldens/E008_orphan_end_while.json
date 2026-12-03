@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "Invalid indent level",
+    "error_line": 1,
+    "error_line_str": "END_WHILE",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "Invalid indent level",
+    "error_line": 1,
+    "error_line_str": "END_WHILE",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E008_orphan_end_while.txt"
+}

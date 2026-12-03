@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "extra stuff at end",
+    "error_line": 2,
+    "error_line_str": "    CONTINUE x",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "extra stuff at end",
+    "error_line": 2,
+    "error_line_str": "    CONTINUE x",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E078_continue_extra_one_char.txt"
+}

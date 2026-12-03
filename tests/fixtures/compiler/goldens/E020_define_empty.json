@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "empty DEFINE",
+    "error_line": 1,
+    "error_line_str": "DEFINE X",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "empty DEFINE",
+    "error_line": 1,
+    "error_line_str": "DEFINE X",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E020_define_empty.txt"
+}

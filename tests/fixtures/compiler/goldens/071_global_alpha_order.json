@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff02000d040cf013020408f013030400f013040404f0011b00480b1f0cf01f201f08f01f201f00f01f201f04f01f00",
+    "dsb_size": 47,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff02000d040cf013020408f013030400f013040404f0011b00480b1f0cf01f201f08f01f201f00f01f201f04f01f00",
+    "dsb_size": 47,
+    "is_success": true
+  },
+  "script": "071_global_alpha_order.txt"
+}

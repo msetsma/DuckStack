@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "orphan END_STRING",
+    "error_line": 1,
+    "error_line_str": "END_STRING",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "orphan END_STRING",
+    "error_line": 1,
+    "error_line_str": "END_STRING",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E031_orphan_end_string.txt"
+}

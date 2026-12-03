@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff02000102024101610141130a400161014201020242013101410131014201e9014101e901420b",
+    "dsb_size": 39,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff02000102024101610141130a400161014201020242013101410131014201e9014101e901420b",
+    "dsb_size": 39,
+    "is_success": true
+  },
+  "script": "022_keydown_keyup.txt"
+}

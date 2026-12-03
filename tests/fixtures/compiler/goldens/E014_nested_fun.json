@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "unmatched END_FUN",
+    "error_line": 2,
+    "error_line_str": "FUN b()",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "unmatched END_FUN",
+    "error_line": 2,
+    "error_line_str": "FUN b()",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E014_nested_fun.txt"
+}

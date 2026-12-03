@@ -1,0 +1,7 @@
+STRING always
+LOOP0:
+    STRING zero
+LOOP1:
+    STRING one
+LOOP2:
+    STRING two

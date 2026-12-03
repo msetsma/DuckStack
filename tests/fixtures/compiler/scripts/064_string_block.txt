@@ -1,0 +1,6 @@
+STRING_BLOCK
+first line
+    indented line
+
+last
+END_STRING

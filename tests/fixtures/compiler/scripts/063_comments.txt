@@ -1,0 +1,11 @@
+REM a comment
+// another comment
+STRING keep // not a comment in STRING
+VAR x = 1 // inline comment
+
+    
+REM_BLOCK
+STRING inside rem
+IF broken
+END_REM
+DELAY 5 // trailing

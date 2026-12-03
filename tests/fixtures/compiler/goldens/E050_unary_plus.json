@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "error_comment": "Unsupported Operation: UAdd",
+    "error_line": 2,
+    "error_line_str": "VAR b = +a",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "exception": "ValueError",
+    "message": "Unsupported Operation: UAdd"
+  },
+  "script": "E050_unary_plus.txt"
+}

@@ -1,0 +1,10 @@
+VAR x = 3
+IF x == 1 THEN
+    STRING one
+ELSE IF x == 2 THEN
+    STRING two
+ELSE IF x == 3
+    STRING three
+ELSE
+    STRING many
+END_IF

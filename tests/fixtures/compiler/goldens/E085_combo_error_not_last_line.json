@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "Invalid combo character",
+    "error_line": 1,
+    "error_line_str": "CTRL abc",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "Invalid combo character",
+    "error_line": 1,
+    "error_line_str": "CTRL abc",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E085_combo_error_not_last_line.txt"
+}

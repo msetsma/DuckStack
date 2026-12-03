@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff0200130e0400f013030404f0130213073e290408f0010004040cf00d0410f00c0414f00d3e13022b0418f013280d2c041cf013040420f012fcffffff0424f00d0428f00b",
+    "dsb_size": 69,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff0200130e0400f013030404f0130213073e290408f0010004040cf00d0410f00c0414f00d3e13022b0418f013280d2c041cf013040420f012fcffffff0424f00d0428f00b",
+    "dsb_size": 69,
+    "is_success": true
+  },
+  "script": "031_constant_folding.txt"
+}

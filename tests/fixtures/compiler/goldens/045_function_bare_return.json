@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff02000c090e000e0d090e000e0b000c03040020061b000c0a010000012400480c0a01006e6f6e7a65726f00",
+    "dsb_size": 44,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff02000c090e000e0d090e000e0b000c03040020061b000c0a010000012400480c0a01006e6f6e7a65726f00",
+    "dsb_size": 44,
+    "is_success": true
+  },
+  "script": "045_function_bare_return.txt"
+}

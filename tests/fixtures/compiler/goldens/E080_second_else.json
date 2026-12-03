@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "unmatched ELSE",
+    "error_line": 3,
+    "error_line_str": "ELSE",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "unmatched ELSE",
+    "error_line": 3,
+    "error_line_str": "ELSE",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E080_second_else.txt"
+}

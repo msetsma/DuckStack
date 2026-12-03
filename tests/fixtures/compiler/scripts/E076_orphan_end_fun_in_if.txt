@@ -1,0 +1,4 @@
+VAR x = 1
+IF x == 1 THEN
+END_FUN
+END_IF

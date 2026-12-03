@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff02000c0400f00c0404f00013030200f0220631000013020204f022062a000d0204f0260404f007150000073100070b0000013700480b646f6e6500",
+    "dsb_size": 60,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff02000c0400f00c0404f00013030200f0220631000013020204f022062a000d0204f0260404f007150000073100070b0000013700480b646f6e6500",
+    "dsb_size": 60,
+    "is_success": true
+  },
+  "script": "B01_nested_while_lbreak.txt"
+}

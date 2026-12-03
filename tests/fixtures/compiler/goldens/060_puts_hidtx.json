@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff020013410f0400f0571342570200f0580b",
+    "dsb_size": 18,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff020013410f0400f0571342570200f0580b",
+    "dsb_size": 18,
+    "is_success": true
+  },
+  "script": "060_puts_hidtx.txt"
+}

@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "error_comment": "Unknown symbol \"nope_var\"",
+    "error_line": 2,
+    "error_line_str": "nope_var = 2",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "exception": "ValueError",
+    "message": "Unknown symbol \"nope_var\""
+  },
+  "script": "B29_repeat_shared_line_error.txt"
+}

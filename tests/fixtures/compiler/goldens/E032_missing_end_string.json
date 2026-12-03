@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "Missing END_STRING",
+    "error_line": 1,
+    "error_line_str": "STRING_BLOCK",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "Missing END_STRING",
+    "error_line": 1,
+    "error_line_str": "STRING_BLOCK",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E032_missing_end_string.txt"
+}

@@ -1,0 +1,4 @@
+FUN many(a, b, c, d, e, f, g, h)
+    RETURN a + b + c + d + e + f + g + h
+END_FUN
+VAR r = many(1, 2, 3, 4, 5, 6, 7, 8)

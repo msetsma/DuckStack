@@ -1,0 +1,5 @@
+USE_STDLIB
+VAR a = MIN(3, 4)
+VAR b = MAX(3, 4)
+WAITKEY(1)
+MEMSET(0xF100, 0, 8)

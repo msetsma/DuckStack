@@ -1,0 +1,5 @@
+VAR $count = 0
+$count = $count + 1
+IF $count == 1 THEN
+    STRING $count
+END_IF

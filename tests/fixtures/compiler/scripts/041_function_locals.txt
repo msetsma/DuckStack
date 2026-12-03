@@ -1,0 +1,7 @@
+VAR g = 1
+FUN f(a)
+    VAR z = a * 2
+    VAR b = g + z
+    RETURN b
+END_FUN
+g = f(3)

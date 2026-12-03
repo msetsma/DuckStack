@@ -1,0 +1,4 @@
+VAR a = 1
+nope_var = 2
+REPEAT 2
+STRING end

@@ -1,0 +1,2 @@
+LOOP0:
+    STRING a

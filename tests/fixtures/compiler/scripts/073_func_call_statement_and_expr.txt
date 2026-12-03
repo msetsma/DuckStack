@@ -1,0 +1,8 @@
+FUN f(x)
+    RETURN x
+END_FUN
+f(1)
+VAR y = f(2) + f(3)
+IF f(4)
+    STRING yes
+END_IF

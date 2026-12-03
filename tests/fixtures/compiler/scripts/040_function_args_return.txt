@@ -1,0 +1,5 @@
+FUN add(a, b)
+    RETURN a + b
+END_FUN
+VAR r = add(1, 2)
+r = add(r, add(3, 4))

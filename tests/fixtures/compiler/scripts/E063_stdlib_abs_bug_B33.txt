@@ -1,0 +1,2 @@
+USE_STDLIB
+VAR a = ABS(-3)

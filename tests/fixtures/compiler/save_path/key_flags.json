@@ -1,0 +1,22 @@
+{
+  "allow_abort": {
+    "dsb_hex": "ff02000d0430fe010c00480b7800",
+    "dsb_size": 14,
+    "is_success": true
+  },
+  "both": {
+    "dsb_hex": "ff02000d0430fe0d043cfe011000480b7800",
+    "dsb_size": 18,
+    "is_success": true
+  },
+  "dont_repeat": {
+    "dsb_hex": "ff02000d043cfe010c00480b7800",
+    "dsb_size": 14,
+    "is_success": true
+  },
+  "none": {
+    "dsb_hex": "ff0200010800480b7800",
+    "dsb_size": 10,
+    "is_success": true
+  }
+}

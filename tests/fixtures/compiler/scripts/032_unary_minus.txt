@@ -1,0 +1,4 @@
+VAR x = -1
+VAR y = -x
+VAR z = ~x
+VAR w = -(x + 1)

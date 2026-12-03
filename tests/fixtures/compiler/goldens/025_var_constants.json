@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff02000c0400f00d0404f013ff0408f0010001040cf001ffff0410f012000001000414f012ffffffff0418f012ffffffff041cf0137f0420f00d3e0424f013030400f00d0204f0260404f00200f00408f00b",
+    "dsb_size": 82,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff02000c0400f00d0404f013ff0408f0010001040cf001ffff0410f012000001000414f012ffffffff0418f012ffffffff041cf0137f0420f00d3e0424f013030400f00d0204f0260404f00200f00408f00b",
+    "dsb_size": 82,
+    "is_success": true
+  },
+  "script": "025_var_constants.txt"
+}

@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "error_comment": "Wrong number of arguments",
+    "error_line": 1,
+    "error_line_str": "DELAY 1 2",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "exception": "ValueError",
+    "message": "Wrong number of arguments"
+  },
+  "script": "E054_builtin_wrong_arg_count.txt"
+}

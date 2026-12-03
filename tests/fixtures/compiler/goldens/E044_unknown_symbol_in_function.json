@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "error_comment": "Unknown symbol \"y\" in function \"f()\"",
+    "error_line": 2,
+    "error_line_str": "    y = 2",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "exception": "ValueError",
+    "message": "Unknown symbol \"y\" in function \"f()\""
+  },
+  "script": "E044_unknown_symbol_in_function.txt"
+}

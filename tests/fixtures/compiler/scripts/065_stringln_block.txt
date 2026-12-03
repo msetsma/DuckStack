@@ -1,0 +1,4 @@
+STRINGLN_BLOCK
+alpha
+  beta
+END_STRINGLN

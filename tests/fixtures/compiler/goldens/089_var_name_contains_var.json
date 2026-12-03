@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff02000d0400f00d0200f0260404f0011400480b1f04f01f00",
+    "dsb_size": 25,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff02000d0400f00d0200f0260404f0011400480b1f04f01f00",
+    "dsb_size": 25,
+    "is_success": true
+  },
+  "script": "089_var_name_contains_var.txt"
+}

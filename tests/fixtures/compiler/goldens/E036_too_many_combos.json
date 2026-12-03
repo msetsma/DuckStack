@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "No more than 10 combos",
+    "error_line": 1,
+    "error_line_str": "CTRL a b c d e f g h i j",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "No more than 10 combos",
+    "error_line": 1,
+    "error_line_str": "CTRL a b c d e f g h i j",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E036_too_many_combos.txt"
+}

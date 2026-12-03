@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "error_comment": "Multiple Assignments",
+    "error_line": 3,
+    "error_line_str": "a = b = 2",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "exception": "ValueError",
+    "message": "Multiple Assignments"
+  },
+  "script": "E049_multiple_assign.txt"
+}

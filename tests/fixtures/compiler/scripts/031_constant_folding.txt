@@ -1,0 +1,11 @@
+VAR a = 2 + 3 * 4
+VAR b = 10 / 3
+VAR c = -7 / 2
+VAR d = 2 ** 10
+VAR e = 1 < 2
+VAR f = 1 && 0
+VAR g = 2 ** -1
+VAR h = 1 << 40
+VAR i = (1 | 6) ^ 3
+VAR j = 5 - 9
+VAR k = 3 == 3

@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "error_comment": "Bin size too large!\nThis: 124158, Max: 60911",
+    "error_line": 3,
+    "error_line_str": "a = (b + 70000) * (b + 70001) * (b + 70002) * (b + 70003) * (b + 70004) * (b + 70005) * (b + 70006) * (b + 70007) * (b + 70008) * (b + 70009) * (b + 70010) * (b + 70011) * (b + 70012) * (b + 70013) * (b + 70014) * (b + 70015) * (b + 70016) * (b + 70017) * (b + 70018) * (b + 70019) * (b + 70020) * (b + 70021) * (b + 70022) * (b + 70023)",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "exception": "ValueError",
+    "message": "Bin size too large!\nThis: 124158, Max: 60911"
+  },
+  "script": "E059_bin_too_large.txt"
+}

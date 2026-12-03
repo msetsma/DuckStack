@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "orphan ELSE",
+    "error_line": 2,
+    "error_line_str": "ELSE",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "orphan ELSE",
+    "error_line": 2,
+    "error_line_str": "ELSE",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E082_orphan_else_in_fun.txt"
+}

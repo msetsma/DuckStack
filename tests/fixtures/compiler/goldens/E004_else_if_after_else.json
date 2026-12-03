@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "ELSE IF must be before ELSE",
+    "error_line": 3,
+    "error_line_str": "ELSE IF 2",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "ELSE IF must be before ELSE",
+    "error_line": 3,
+    "error_line_str": "ELSE IF 2",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E004_else_if_after_else.txt"
+}

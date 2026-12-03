@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff02000d0400f013030910000400f00b000802001302030400280f05f8ff0200f0260f05fcff0a0100",
+    "dsb_size": 41,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff02000d0400f013030910000400f00b000802001302030400280f05f8ff0200f0260f05fcff0a0100",
+    "dsb_size": 41,
+    "is_success": true
+  },
+  "script": "041_function_locals.txt"
+}

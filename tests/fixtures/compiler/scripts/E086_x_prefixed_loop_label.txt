@@ -1,0 +1,3 @@
+STRING a
+XLOOP0:
+STRING b

@@ -1,0 +1,3 @@
+STRING   leading and trailing   
+    STRING indented
+STRING	tab

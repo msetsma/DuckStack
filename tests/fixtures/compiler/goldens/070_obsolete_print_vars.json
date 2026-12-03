@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff02000d0e13020e010d00480b6f6b00",
+    "dsb_size": 16,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff02000d0e13020e010d00480b6f6b00",
+    "dsb_size": 16,
+    "is_success": true
+  },
+  "script": "070_obsolete_print_vars.txt"
+}
