@@ -634,6 +634,7 @@ def _make_dsb(program_listing: list, should_print: bool, remove_unused_func: boo
 
     orig_listing = copy.deepcopy(program_listing)
     rdict = dsvm_preprocessor.run_all(program_listing, import_name_to_line_obj_dict=import_name_to_line_obj_dict)
+    rdict = dsvm_preprocessor.check_else_ifs(rdict)
 
     if rdict['is_success'] is False:
         comp_result = compile_result(
