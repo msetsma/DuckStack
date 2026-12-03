@@ -189,12 +189,25 @@ def visit_name_node(node, ctx_dict, inst_list):
         opcode = OP_PUSHR if (sym_type in [SymType.FUNC_ARG, SymType.FUNC_LOCAL_VAR]) else OP_PUSHI
         inst_list.append(dsvm_instruction(opcode=opcode, payload=node_name, comment=og_ds_line, parent_func=current_function, var_type=sym_type))
 
+# The firmware (utf8ascii in keyboard.c) reads a typed euro sign as code 0x80, its
+# slot in the keymap. Every other code 0 to 255 is the character's code point.
+EURO_SIGN = '€'
+EURO_KEY_CODE = 0x80
+
+def get_char_key_code(char: str) -> int:
+    # B130 fix: a character above U+00FF pressed the key of another character
+    if char == EURO_SIGN:
+        return EURO_KEY_CODE
+    if ord(char) > 0xff:
+        raise ValueError(f'Invalid Key: {char} (not a character the keymap can hold)')
+    return ord(char)
+
 def get_key_combined_value(keyname):
     if keyname in ds_hid_keyname_dict:
         key_code = ds_hid_keyname_dict[keyname][0]
         key_type = ds_hid_keyname_dict[keyname][1]
     elif len(keyname) == 1:
-        key_code = ord(keyname[0])
+        key_code = get_char_key_code(keyname)
         key_type = KEY_TYPE_CHAR
     else:
         raise ValueError(f"Invalid Key: {keyname}")
