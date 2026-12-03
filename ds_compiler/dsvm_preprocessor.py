@@ -1,6 +1,6 @@
 import sys
 from dsvm_common import *
-from dsvm_common import PARSE_ERROR, ds_hid_keyname_dict, ds_line, kw_C_COMMENT, kw_DEFINE, kw_END_IF, kw_ENTER, kw_STRING, replace_operators
+from dsvm_common import PARSE_ERROR, ds_func_to_parse_as_str, ds_hid_keyname_dict, ds_line, kw_C_COMMENT, kw_DEFINE, kw_END_IF, kw_ENTER, kw_STRING, replace_operators
 import copy
 import re
 import logging
@@ -83,6 +83,15 @@ def is_valid_var_name(varname):
             return False, f'Name contains invalid characters: {varname}'
     return True, ''
 
+def get_first_word(pgm_line: str) -> str:
+    # B166 fix: a tab ends the command word like a space, as single_pass sees it
+    first_word = pgm_line.replace('\t', ' ').split(' ', 1)[0]
+    # B167: after `STRING<tab>` the text is still rewritten like code (`!`, `$`, `//`),
+    # because a change there changes the bytecode of scripts that compile
+    if first_word in ds_func_to_parse_as_str:
+        return pgm_line.split(' ', 1)[0]
+    return first_word
+
 def find_define_comment(pgm_line: str) -> int:
     # B30 fix: `://` is part of a URL, so its `//` starts no comment; any other
     # `//` does. `://` is read as one token, so `file:///x` has no comment either.
@@ -103,7 +112,7 @@ def new_define(pgm_line, dd):
     define_source_start = skip_whitespace(pgm_line)
     if define_source_start == -1:
         return PARSE_ERROR, "DEFINE content not found"
-    segments = pgm_line[define_source_start:].split(' ', 1)
+    segments = re.split('[ \t]', pgm_line[define_source_start:], maxsplit=1)
     if len(segments) != 2:
         return PARSE_ERROR, "empty DEFINE"
     define_source = segments[0]
@@ -118,13 +127,13 @@ def new_define(pgm_line, dd):
 
 def define_name_and_value(pgm_line: str) -> tuple[str, str] | None:
     # Same parsing as new_define(); None if the line is not a well-formed DEFINE.
-    if pgm_line.split(' ', 1)[0] != kw_DEFINE:
+    if get_first_word(pgm_line) != kw_DEFINE:
         return None
     pgm_line = strip_define_comment(pgm_line)
     define_source_start = skip_whitespace(pgm_line)
     if define_source_start == -1:
         return None
-    segments = pgm_line[define_source_start:].split(' ', 1)
+    segments = re.split('[ \t]', pgm_line[define_source_start:], maxsplit=1)
     if len(segments) != 2:
         return None
     return segments[0], segments[1]
@@ -435,7 +444,7 @@ def replace_line_operators(pgm_line: str, first_word: str) -> str:
 MAX_COMBO = 10
 
 def parse_combo(line_obj):
-    combo_keys = [x for x in line_obj.content.split(' ') if len(x) > 0]
+    combo_keys = [x for x in line_obj.content.replace('\t', ' ').split(' ') if len(x) > 0]
     if len(combo_keys) > MAX_COMBO:
         return PARSE_ERROR, f'No more than {MAX_COMBO} combos', None
     for item in [x.lower() for x in combo_keys if x not in ds_hid_keyname_dict.keys()]:
@@ -773,7 +782,7 @@ def run_all(program_listing, import_name_to_line_obj_dict=None):
         if len(line_obj.content.strip()) == 0:
             continue
 
-        first_word = line_obj.content.split(" ")[0]
+        first_word = get_first_word(line_obj.content)
         
         imp_result, imported_lineobj_list = get_import_lineobjs(first_word, import_name_to_line_obj_dict, already_imported_header_set)
         if imp_result == import_result.ALREADY_IMPORTED:
@@ -797,7 +806,7 @@ def run_all(program_listing, import_name_to_line_obj_dict=None):
     for line_obj in program_listing:
         # remove leading space and tabs
         line_obj.content = line_obj.content.lstrip(" \t")
-        first_word = line_obj.content.split(" ")[0]
+        first_word = get_first_word(line_obj.content)
         # remove single-line comments 
         if first_word == kw_REM or first_word.startswith(kw_C_COMMENT):
             continue
@@ -856,7 +865,7 @@ def run_all(program_listing, import_name_to_line_obj_dict=None):
         rdict['error_source_fn'] = line_obj.source_fn
         if len(this_line) == 0:
             continue
-        first_word = this_line.split(" ")[0]
+        first_word = get_first_word(this_line)
         if needs_rstrip(first_word):
             line_obj.content = this_line.rstrip(" \t")
         if first_word != kw_DEFINE:
@@ -898,7 +907,7 @@ def run_all(program_listing, import_name_to_line_obj_dict=None):
 
     new_program_listing = []
     for line_obj in second_pass_program_listing:
-        first_word = line_obj.content.split(" ")[0]
+        first_word = get_first_word(line_obj.content)
         # Expand key combos
         if first_word in ds_hid_keyname_dict.keys():
             parse_result, comments, new_lines = parse_combo(line_obj)
