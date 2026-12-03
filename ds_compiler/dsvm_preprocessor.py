@@ -1,7 +1,8 @@
 import sys
 from dsvm_common import *
-from dsvm_common import PARSE_ERROR, ds_func_to_parse_as_str, ds_hid_keyname_dict, ds_line, kw_C_COMMENT, kw_DEFINE, kw_END_IF, kw_ENTER, kw_STRING, replace_operators
+from dsvm_common import PARSE_ERROR, ds_func_to_parse_as_str, ds_hid_keyname_dict, ds_line, kw_C_COMMENT, kw_DEFINE, kw_ELSE_IF, kw_END_IF, kw_ENTER, kw_FUN, kw_STRING, replace_operators
 import copy
+import keyword
 import re
 import logging
 
@@ -91,6 +92,21 @@ def get_first_word(pgm_line: str) -> str:
     if first_word in ds_func_to_parse_as_str:
         return pgm_line.split(' ', 1)[0]
     return first_word
+
+def replace_command_tab(pgm_line: str) -> str:
+    """B168 fix: `ELSE<tab>IF` and `FUNCTION<tab>name` become the form with a space.
+
+    Call it after replace_defines. Lines that compiled before stay as they are:
+    in a function that is never called, `FUNCTION<tab>in x` is valid Python, and
+    else_check lets an ELSE line with a `://` pass.
+    """
+    function = re.match(r'FUNCTION\t(?=([^\W\d]\w*))', pgm_line)
+    if function is not None and not keyword.iskeyword(function.group(1)):
+        return f'{kw_FUN} {pgm_line[function.end():]}'
+    else_if = re.match(r'ELSE\tIF[ \t]', pgm_line)
+    if else_if is not None and '://' not in strip_define_comment(pgm_line):
+        return f'{kw_ELSE_IF} {pgm_line[else_if.end():]}'
+    return pgm_line
 
 def find_define_comment(pgm_line: str) -> int:
     # B30 fix: `://` is part of a URL, so its `//` starts no comment; any other
@@ -536,7 +552,7 @@ def single_pass(program_listing, define_dict):
         error_line_obj = line_obj
 
         if first_word != kw_DEFINE:
-            this_line = replace_defines(this_line, define_dict, line_obj)
+            this_line = replace_command_tab(replace_defines(this_line, define_dict, line_obj))
             first_word = this_line.split()[0]
 
         if first_word == kw_END_REM:
@@ -573,6 +589,8 @@ def single_pass(program_listing, define_dict):
             presult, pcomment = if_check(this_line, line_number_starting_from_1, if_search_stack)
         elif this_line.startswith(kw_ELSE_IF):
             this_indent_level -= 1
+            # B168: keep the space, a DEFINE of an import can put a `://` in this line later
+            line_obj.content = replace_command_tab(line_obj.content.lstrip(' \t'))
             presult, pcomment = elseif_check(this_line, line_number_starting_from_1, if_search_stack)
         elif first_word == kw_ELSE:
             this_indent_level -= 1
@@ -871,7 +889,7 @@ def run_all(program_listing, import_name_to_line_obj_dict=None):
         if needs_rstrip(first_word):
             line_obj.content = this_line.rstrip(" \t")
         if first_word != kw_DEFINE:
-                line_obj.content = replace_defines(this_line, all_def_dict, line_obj)
+                line_obj.content = replace_command_tab(replace_defines(this_line, all_def_dict, line_obj))
         else:
             continue
         this_line = line_obj.content.lstrip(' \t')
