@@ -1,6 +1,6 @@
 import sys
 from dsvm_common import *
-from dsvm_common import ds_builtin_func_lookup, ds_line, get_ds_line_obj_from_py_lnumsf1
+from dsvm_common import ds_builtin_func_lookup, ds_line, get_ds_line_obj_from_py_lnumsf1, get_else_if_rest, kw_THEN
 import dsvm_preprocessor
 import copy
 import ast
@@ -145,6 +145,7 @@ def run_all(program_listing):
             line_obj.content = replace_operators(line_obj.content)
 
         this_line = line_obj.content
+        else_if_rest = get_else_if_rest(this_line)
 
         if first_word == kw_OLED_LPRINT:
             new_obj = copy.deepcopy(line_obj)
@@ -168,9 +169,9 @@ def run_all(program_listing):
             new_obj = copy.deepcopy(line_obj)
             new_obj.content = f"if {this_line[len(kw_IF):len(this_line)].strip().removesuffix(kw_THEN)}:"
             new_listing.append(new_obj)
-        elif this_line.startswith(f"{kw_ELSE_IF} "):
+        elif else_if_rest is not None:
             new_obj = copy.deepcopy(line_obj)
-            new_obj.content = f"elif {this_line[len(kw_ELSE_IF):len(this_line)].strip().removesuffix(kw_THEN)}:"
+            new_obj.content = f'elif {else_if_rest.strip().removesuffix(kw_THEN)}:'
             new_listing.append(new_obj)
         elif first_word == kw_ELSE:
             new_obj = copy.deepcopy(line_obj)
