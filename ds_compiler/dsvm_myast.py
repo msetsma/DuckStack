@@ -72,6 +72,7 @@ def postorder_walk(node, action, ctx_dict):
     if this_line_obj is not None and this_line_obj.orig_lnum_sf1 is not None:
         ctx_dict['latest_orig_ds_lnum_sf1'] = this_line_obj.orig_lnum_sf1
         ctx_dict['latest_source_fn'] = this_line_obj.source_fn
+        ctx_dict['latest_orig_ds_line'] = this_line_obj.orig_content
     if isinstance(node, ast.Expr):
         postorder_walk(node.value, action, ctx_dict)
     elif isinstance(node, ast.BinOp):
