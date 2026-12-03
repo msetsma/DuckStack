@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "error_comment": "Unknown AST Node: <ast.IfExp>",
+    "error_line": 2,
+    "error_line_str": "VAR b = a if a else 2",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "exception": "ValueError",
+    "message": "Unknown AST Node: <ast.IfExp>"
+  },
+  "script": "E052_unknown_ast_node.txt"
+}

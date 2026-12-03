@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "missing END_IF at end",
+    "error_line": 4,
+    "error_line_str": "END_IF junk",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "missing END_IF at end",
+    "error_line": 4,
+    "error_line_str": "END_IF junk",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E075_end_if_trailing_text.txt"
+}

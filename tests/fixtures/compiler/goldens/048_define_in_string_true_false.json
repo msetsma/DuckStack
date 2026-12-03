@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff0200011000480d0404f00c0400f00b426f622073617973205452554520616e642046414c534500",
+    "dsb_size": 40,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff0200011000480d0404f00c0400f00b426f622073617973205452554520616e642046414c534500",
+    "dsb_size": 40,
+    "is_success": true
+  },
+  "script": "048_define_in_string_true_false.txt"
+}

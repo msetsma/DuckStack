@@ -1,0 +1,2 @@
+DEFINE X a//b//c
+STRING X

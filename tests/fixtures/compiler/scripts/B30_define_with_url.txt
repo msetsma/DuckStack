@@ -1,0 +1,2 @@
+DEFINE URL https://example.com/path
+STRING URL

@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "error_comment": "Invalid Key: foo",
+    "error_line": 1,
+    "error_line_str": "KEYDOWN foo",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "exception": "ValueError",
+    "message": "Invalid Key: foo"
+  },
+  "script": "E055_invalid_key.txt"
+}

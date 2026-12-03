@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "Name can't begin with a number: 1abc",
+    "error_line": 1,
+    "error_line_str": "FUN 1abc()",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "Name can't begin with a number: 1abc",
+    "error_line": 1,
+    "error_line_str": "FUN 1abc()",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E018_fun_invalid_name.txt"
+}

@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "error_comment": "Function nope() not found",
+    "error_line": 1,
+    "error_line_str": "nope()",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "exception": "ValueError",
+    "message": "Function nope() not found"
+  },
+  "script": "E045_function_not_found.txt"
+}

@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "CONTINUE outside WHILE",
+    "error_line": 1,
+    "error_line_str": "CONTINUE",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "CONTINUE outside WHILE",
+    "error_line": 1,
+    "error_line_str": "CONTINUE",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E010_continue_outside_while.txt"
+}

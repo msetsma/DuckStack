@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff020013020d440b",
+    "dsb_size": 8,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff020013020d440b",
+    "dsb_size": 8,
+    "is_success": true
+  },
+  "script": "B31_double_space_args.txt"
+}

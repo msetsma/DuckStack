@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "function already exists",
+    "error_line": 3,
+    "error_line_str": "FUN a()",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "function already exists",
+    "error_line": 3,
+    "error_line_str": "FUN a()",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E015_function_exists.txt"
+}

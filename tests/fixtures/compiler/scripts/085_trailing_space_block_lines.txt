@@ -1,0 +1,8 @@
+VAR a = 1
+IF a == 1 THEN 
+    DELAY 1
+END_IF 
+FUN foo() 
+    DELAY 1
+END_FUN 
+foo()

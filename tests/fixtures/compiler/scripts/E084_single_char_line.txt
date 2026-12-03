@@ -1,0 +1,3 @@
+STRING ok
+a
+STRING z

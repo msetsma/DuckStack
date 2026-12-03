@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "error_comment": "Multiple Comparators",
+    "error_line": 2,
+    "error_line_str": "VAR b = 1 < a < 3",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "exception": "ValueError",
+    "message": "Multiple Comparators"
+  },
+  "script": "E048_chained_compare.txt"
+}

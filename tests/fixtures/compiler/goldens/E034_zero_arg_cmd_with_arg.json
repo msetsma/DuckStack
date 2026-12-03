@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "Expected 0 args, got 1",
+    "error_line": 1,
+    "error_line_str": "OLED_UPDATE now",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "Expected 0 args, got 1",
+    "error_line": 1,
+    "error_line_str": "OLED_UPDATE now",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E034_zero_arg_cmd_with_arg.txt"
+}

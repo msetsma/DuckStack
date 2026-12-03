@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff02000d3e0f0404f03e0408f00204f03c040cf00d0204f0263e0400f00b",
+    "dsb_size": 30,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff02000d3e0f0404f03e0408f00204f03c040cf00d0204f0263e0400f00b",
+    "dsb_size": 30,
+    "is_success": true
+  },
+  "script": "032_unary_minus.txt"
+}

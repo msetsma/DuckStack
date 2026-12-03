@@ -1,0 +1,5 @@
+VAR x = 1
+IF x == 1
+END_IF
+unknown_var = 2
+STRING a

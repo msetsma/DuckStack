@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "Invalid Variable Name: ENTER",
+    "error_line": 1,
+    "error_line_str": "DEFINE ENTER 1",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "Invalid Variable Name: ENTER",
+    "error_line": 1,
+    "error_line_str": "DEFINE ENTER 1",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E021_define_invalid_name.txt"
+}

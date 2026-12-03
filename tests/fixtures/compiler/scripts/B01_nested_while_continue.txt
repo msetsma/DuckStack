@@ -1,0 +1,9 @@
+VAR a = 0
+WHILE a < 3
+    VAR b = 0
+    WHILE b < 2
+        b = b + 1
+    END_WHILE
+    a = a + 1
+    CONTINUE
+END_WHILE

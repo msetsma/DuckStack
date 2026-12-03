@@ -1,0 +1,7 @@
+FUN used()
+    STRING used
+END_FUN
+FUN unused()
+    STRING unused
+END_FUN
+used()

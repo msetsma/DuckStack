@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "error_comment": "Invalid Key: \u0100 (not a character the keymap can hold)",
+    "error_line": 3,
+    "error_line_str": "KEYDOWN \u0100",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "exception": "ValueError",
+    "message": "Invalid Key: \u0100 (not a character the keymap can hold)"
+  },
+  "script": "B27_key_operand_mod_ff.txt"
+}

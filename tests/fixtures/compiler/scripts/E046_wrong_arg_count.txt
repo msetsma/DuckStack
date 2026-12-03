@@ -1,0 +1,3 @@
+FUN f(a)
+END_FUN
+f(1, 2)

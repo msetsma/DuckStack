@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "error_comment": "Invalid arguments",
+    "error_line": 3,
+    "error_line_str": "f(a=1)",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "exception": "ValueError",
+    "message": "Invalid arguments"
+  },
+  "script": "E047_keyword_args.txt"
+}

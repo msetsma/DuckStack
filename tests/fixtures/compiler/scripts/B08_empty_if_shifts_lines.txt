@@ -1,0 +1,10 @@
+VAR x = 1
+IF x == 1
+END_IF
+STRING a
+IF x == 2
+    STRING b
+END_IF
+IF x == 3
+    STRING c
+END_IF

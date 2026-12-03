@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "error_comment": "Invalid Variable Name: \"APP\"",
+    "error_line": 2,
+    "error_line_str": "y = APP + 1",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "exception": "ValueError",
+    "message": "Invalid Variable Name: \"APP\""
+  },
+  "script": "E057_reserved_name_as_value.txt"
+}

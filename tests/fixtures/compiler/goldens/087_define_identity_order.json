@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff0200010800480b4c4f4e474e414d45203500",
+    "dsb_size": 19,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff0200010800480b4c4f4e474e414d45203500",
+    "dsb_size": 19,
+    "is_success": true
+  },
+  "script": "087_define_identity_order.txt"
+}

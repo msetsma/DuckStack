@@ -1,0 +1,3 @@
+VAR a = 1
+VAR b = 1
+a = b = 2

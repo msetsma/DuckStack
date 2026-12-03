@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff02000908000e0b00011100480c0a0000686900",
+    "dsb_size": 20,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff02000908000e0b00011100480c0a0000686900",
+    "dsb_size": 20,
+    "is_success": true
+  },
+  "script": "042_function_keyword_alias.txt"
+}

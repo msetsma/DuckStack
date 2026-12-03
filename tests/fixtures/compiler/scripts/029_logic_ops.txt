@@ -1,0 +1,10 @@
+VAR a = 1
+VAR b = 0
+VAR r = 0
+r = a && b
+r = a || b
+r = !a
+r = !(a != b)
+r = a and b
+r = not b
+r = a && !b || b

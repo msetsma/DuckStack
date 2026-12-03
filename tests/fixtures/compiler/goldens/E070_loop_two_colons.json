@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "wrong number of arguments",
+    "error_line": 1,
+    "error_line_str": "LOOP1:2:",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "wrong number of arguments",
+    "error_line": 1,
+    "error_line_str": "LOOP1:2:",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E070_loop_two_colons.txt"
+}

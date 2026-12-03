@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "Name contains invalid characters: b\u00e4d",
+    "error_line": 1,
+    "error_line_str": "VAR b\u00e4d = 1",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "Name contains invalid characters: b\u00e4d",
+    "error_line": 1,
+    "error_line_str": "VAR b\u00e4d = 1",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E028_var_bad_chars.txt"
+}

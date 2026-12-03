@@ -1,0 +1,9 @@
+VAR a = 1
+VAR b = 2
+IF a == 1
+    IF b == 2
+        STRING ab
+    ELSE
+        STRING a
+    END_IF
+END_IF

@@ -1,0 +1,7 @@
+FUN fact(n)
+    IF n <= 1
+        RETURN 1
+    END_IF
+    RETURN n * fact(n - 1)
+END_FUN
+VAR r = fact(5)

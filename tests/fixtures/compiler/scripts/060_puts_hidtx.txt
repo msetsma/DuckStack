@@ -1,0 +1,4 @@
+VAR x = 65
+PUTS x
+PUTS 66
+HIDTX x

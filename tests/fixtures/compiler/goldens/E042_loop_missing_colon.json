@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "missing \":\"",
+    "error_line": 2,
+    "error_line_str": "LOOPCOUNT = 2",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "missing \":\"",
+    "error_line": 2,
+    "error_line_str": "LOOPCOUNT = 2",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E042_loop_missing_colon.txt"
+}

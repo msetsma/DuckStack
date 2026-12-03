@@ -1,0 +1,6 @@
+VAR a = 0
+VAR b = 0
+a = 5
+b = a
+a = 0
+b = 1

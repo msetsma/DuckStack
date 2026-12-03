@@ -1,0 +1,11 @@
+REM fixture user header for compiler characterization tests
+DEFINE HDR_CONST 40
+
+FUN hdr_hello()
+    STRING hello from header
+END_FUN
+
+FUN hdr_add(a, b)
+    VAR tmp = a + b
+    RETURN tmp
+END_FUN

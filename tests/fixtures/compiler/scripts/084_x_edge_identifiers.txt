@@ -1,0 +1,9 @@
+VAR $MAX = 3
+$MAX = $MAX
+$MAX = $MAX // trailing comment
+DELAY $MAX
+FUN XGO()
+    DELAY 1
+END_FUN
+XGO()
+    XGO()

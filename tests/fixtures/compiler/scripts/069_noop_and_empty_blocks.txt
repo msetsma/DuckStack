@@ -1,0 +1,9 @@
+VAR x = 1
+IF x == 1
+END_IF
+WHILE 0
+END_WHILE
+FUN nothing()
+END_FUN
+PASS
+nothing()

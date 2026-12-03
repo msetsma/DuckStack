@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff02000d0404f013020400f0011100480b1f04f01f201f00f01f00",
+    "dsb_size": 27,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff02000d0404f013020400f0011100480b1f04f01f201f00f01f00",
+    "dsb_size": 27,
+    "is_success": true
+  },
+  "script": "076_case_sensitivity.txt"
+}

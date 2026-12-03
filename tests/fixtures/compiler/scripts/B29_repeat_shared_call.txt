@@ -1,0 +1,8 @@
+FUN f()
+    RETURN 1
+END_FUN
+f()
+REPEAT 2
+VAR x = 1
+x += 1
+REPEAT 2

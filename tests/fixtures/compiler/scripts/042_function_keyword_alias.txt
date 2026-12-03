@@ -1,0 +1,4 @@
+FUNCTION hello()
+    STRING hi
+END_FUNCTION
+hello()

@@ -1,0 +1,7 @@
+VAR x = 5
+VAR xy = 7
+STRING hi $x%d!
+STRING [$x%05d] [$x%x] [$x%X] [$x%-4u] [$x% d] [$x%+d] [$x%#x] [$x%3.2d]
+STRING $xyz $xy $nope $$x
+STRING time $_TIME_S ms $_TIME_MS%d
+STRINGLN gv $_GV3

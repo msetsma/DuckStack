@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "extra stuff at end",
+    "error_line": 2,
+    "error_line_str": "END_WHILE junk",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "extra stuff at end",
+    "error_line": 2,
+    "error_line_str": "END_WHILE junk",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E060_end_while_extra.txt"
+}

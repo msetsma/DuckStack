@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff020013033e090d000400f00b000c03040022061f000d3e030400280a0100000304000a0100",
+    "dsb_size": 38,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff020013033e090d000400f00b000c03040022061f000d3e030400280a0100000304000a0100",
+    "dsb_size": 38,
+    "is_success": true
+  },
+  "script": "E063_stdlib_abs_bug_B33.txt"
+}

@@ -1,0 +1,9 @@
+VAR a = 7
+VAR b = 3
+VAR r = 0
+r = a == b
+r = a != b
+r = a < b
+r = a <= b
+r = a > b
+r = a >= b

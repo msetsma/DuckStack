@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "Invalid indent level",
+    "error_line": 1,
+    "error_line_str": "ELSE",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "Invalid indent level",
+    "error_line": 1,
+    "error_line_str": "ELSE",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E005_orphan_else.txt"
+}

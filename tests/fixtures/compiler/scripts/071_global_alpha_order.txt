@@ -1,0 +1,5 @@
+VAR zeta = 1
+VAR alpha = 2
+VAR Mid = 3
+VAR _under = 4
+STRING $zeta $alpha $Mid $_under

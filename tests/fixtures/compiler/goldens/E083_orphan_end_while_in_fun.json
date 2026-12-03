@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "orphan END_WHILE",
+    "error_line": 2,
+    "error_line_str": "END_WHILE",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "orphan END_WHILE",
+    "error_line": 2,
+    "error_line_str": "END_WHILE",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E083_orphan_end_while_in_fun.txt"
+}

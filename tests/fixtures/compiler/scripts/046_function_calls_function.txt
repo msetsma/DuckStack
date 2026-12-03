@@ -1,0 +1,7 @@
+FUN inner(x)
+    RETURN x + 1
+END_FUN
+FUN outer(y)
+    RETURN inner(y) * 2
+END_FUN
+VAR r = outer(1)

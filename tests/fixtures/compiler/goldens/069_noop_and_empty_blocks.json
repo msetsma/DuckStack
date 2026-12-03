@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff02000d0400f00d0200f0200610000000000c061a000007110000000921000e0b00000c0a0000",
+    "dsb_size": 39,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff02000d0400f00d0200f0200610000000000c061a000007110000000921000e0b00000c0a0000",
+    "dsb_size": 39,
+    "is_success": true
+  },
+  "script": "069_noop_and_empty_blocks.txt"
+}

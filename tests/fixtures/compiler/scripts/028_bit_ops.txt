@@ -1,0 +1,14 @@
+VAR a = 12
+VAR b = 10
+VAR r = 0
+r = a | b
+r = a & b
+r = a ^ b
+r = a << 2
+r = a >> 1
+r = ~a
+r |= 1
+r &= 3
+r ^= b
+r <<= 1
+r >>= 1

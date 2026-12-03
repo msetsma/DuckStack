@@ -1,0 +1,4 @@
+STRING same
+STRING same
+STRINGLN same
+STRING other

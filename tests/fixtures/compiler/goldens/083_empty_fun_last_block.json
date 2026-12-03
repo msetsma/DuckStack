@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff0200010800480b6100",
+    "dsb_size": 10,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff0200010800480b6100",
+    "dsb_size": 10,
+    "is_success": true
+  },
+  "script": "083_empty_fun_last_block.txt"
+}

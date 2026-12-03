@@ -1,0 +1,8 @@
+FUN early(a)
+    IF a == 0
+        RETURN
+    END_IF
+    STRING nonzero
+END_FUN
+early(0)
+early(1)

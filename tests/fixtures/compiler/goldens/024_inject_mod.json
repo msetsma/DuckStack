@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff02000108024101080242010102410163014101630142010102420b",
+    "dsb_size": 28,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff02000108024101080242010102410163014101630142010102420b",
+    "dsb_size": 28,
+    "is_success": true
+  },
+  "script": "024_inject_mod.txt"
+}

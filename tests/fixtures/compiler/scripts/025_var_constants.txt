@@ -1,0 +1,13 @@
+VAR a = 0
+VAR b = 1
+VAR c = 255
+VAR d = 256
+VAR e = 65535
+VAR f = 65536
+VAR g = 0xFFFFFFFF
+VAR h = 0x1FFFFFFFF
+VAR $i = 0x7f
+VAR j = -1
+a = 3
+b += 1
+$c = a

@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "X is already defined",
+    "error_line": 2,
+    "error_line_str": "DEFINE X 2",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "X is already defined",
+    "error_line": 2,
+    "error_line_str": "DEFINE X 2",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E019_define_already_defined.txt"
+}

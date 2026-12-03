@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff02001305090c000400f00b000d030400230619000d0a0100000d03040027090c00030400280a0100",
+    "dsb_size": 41,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff02001305090c000400f00b000d030400230619000d0a0100000d03040027090c00030400280a0100",
+    "dsb_size": 41,
+    "is_success": true
+  },
+  "script": "044_function_recursion.txt"
+}

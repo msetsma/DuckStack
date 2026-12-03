@@ -1,0 +1,5 @@
+FUN greet()
+    STRING hello
+END_FUN
+greet()
+greet()

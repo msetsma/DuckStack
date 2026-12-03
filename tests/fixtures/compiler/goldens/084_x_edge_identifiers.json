@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff020013030f0400f00f0400f00f0400f040091b000e091b000e0b000d400c0a0000",
+    "dsb_size": 34,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff020013030f0400f00f0400f00f0400f040091b000e091b000e0b000d400c0a0000",
+    "dsb_size": 34,
+    "is_success": true
+  },
+  "script": "084_x_edge_identifiers.txt"
+}

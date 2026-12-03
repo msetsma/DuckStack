@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "error_comment": "Recursive DEFINE",
+    "error_line": 3,
+    "error_line_str": "VAR x = A",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "exception": "RecursiveDefineError",
+    "message": "Recursive DEFINE"
+  },
+  "script": "E022_recursive_define.txt"
+}

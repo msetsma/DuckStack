@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "error_comment": "Unknown symbol \"a\"",
+    "error_line": 2,
+    "error_line_str": "a",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "exception": "ValueError",
+    "message": "Unknown symbol \"a\""
+  },
+  "script": "E084_single_char_line.txt"
+}

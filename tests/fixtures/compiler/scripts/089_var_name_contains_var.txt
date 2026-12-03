@@ -1,0 +1,3 @@
+VAR $MYVAR = 1
+VAR $x = $MYVAR + 1
+STRING $x

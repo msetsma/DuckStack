@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "orphan END_STRINGLN",
+    "error_line": 1,
+    "error_line_str": "END_STRINGLN",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "orphan END_STRINGLN",
+    "error_line": 1,
+    "error_line_str": "END_STRINGLN",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E074_orphan_end_stringln.txt"
+}

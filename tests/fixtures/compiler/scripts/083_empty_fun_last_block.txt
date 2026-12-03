@@ -1,0 +1,3 @@
+STRING a
+FUN f()
+END_FUN

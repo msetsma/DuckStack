@@ -1,0 +1,3 @@
+VAR $a = 0
+WHILE $a
+END_WHILE

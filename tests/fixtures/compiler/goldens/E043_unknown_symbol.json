@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "error_comment": "Unknown symbol \"x\"",
+    "error_line": 1,
+    "error_line_str": "x = 1",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "exception": "ValueError",
+    "message": "Unknown symbol \"x\""
+  },
+  "script": "E043_unknown_symbol.txt"
+}

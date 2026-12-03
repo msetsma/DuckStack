@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff0200090c000e090c000e0b00011500480c0a000068656c6c6f00",
+    "dsb_size": 27,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff0200090c000e090c000e0b00011500480c0a000068656c6c6f00",
+    "dsb_size": 27,
+    "is_success": true
+  },
+  "script": "039_function_no_args.txt"
+}

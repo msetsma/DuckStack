@@ -1,0 +1,41 @@
+
+
+FUN WAITKEY(key_id)
+    WHILE 1
+        VAR pressed = _BLOCKING_READKEY
+        IF pressed == key_id
+            RETURN 1
+        END_IF
+    END_WHILE
+END_FUN
+
+FUN MEMSET(addr, value, length)
+    VAR i = 0
+    WHILE i < length
+        POKE8(addr + i, value)
+        i = i + 1
+    END_WHILE
+END_FUN
+
+FUN ABS(n)
+    IF n < 0
+        RETURN n * -1
+    END_IF
+    
+    RETURN n
+END_FUN
+
+FUN MIN(a, b)
+    IF a < b
+        RETURN a
+    END_IF
+    RETURN b
+END_FUN
+
+FUN MAX(a, b)
+    IF a > b
+        RETURN a
+    END_IF
+    RETURN b
+END_FUN
+

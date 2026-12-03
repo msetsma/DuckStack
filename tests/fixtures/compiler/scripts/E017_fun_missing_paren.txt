@@ -1,0 +1,2 @@
+FUN a(x
+END_FUN

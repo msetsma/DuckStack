@@ -1,0 +1,5 @@
+BCLR
+DP_SLEEP
+STRING before
+HALT
+STRING after

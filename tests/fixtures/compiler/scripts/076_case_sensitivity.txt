@@ -1,0 +1,3 @@
+VAR end = 1
+VAR End = 2
+STRING $end $End

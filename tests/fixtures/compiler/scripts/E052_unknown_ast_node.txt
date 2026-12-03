@@ -1,0 +1,2 @@
+VAR a = 1
+VAR b = a if a else 2

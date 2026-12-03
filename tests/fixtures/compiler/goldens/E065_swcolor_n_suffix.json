@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "Unknown command or invalid syntax",
+    "error_line": 1,
+    "error_line_str": "SWCOLOR_3 1 2 3",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "Unknown command or invalid syntax",
+    "error_line": 1,
+    "error_line_str": "SWCOLOR_3 1 2 3",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E065_swcolor_n_suffix.txt"
+}

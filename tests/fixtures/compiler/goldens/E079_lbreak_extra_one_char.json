@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "extra stuff at end",
+    "error_line": 2,
+    "error_line_str": "    LBREAK y",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "extra stuff at end",
+    "error_line": 2,
+    "error_line_str": "    LBREAK y",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E079_lbreak_extra_one_char.txt"
+}

@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "orphan END_IF",
+    "error_line": 2,
+    "error_line_str": "END_IF",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "orphan END_IF",
+    "error_line": 2,
+    "error_line_str": "END_IF",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E077_orphan_end_if_in_fun.txt"
+}

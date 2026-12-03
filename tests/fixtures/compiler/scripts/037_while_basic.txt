@@ -1,0 +1,5 @@
+VAR i = 0
+WHILE i < 5
+    STRING $i
+    i = i + 1
+END_WHILE

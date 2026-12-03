@@ -26,3 +26,14 @@ py-modules = [
     "dsvm_optimizer",
     "dsvm_preprocessor",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-xdist>=3.8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["ds_compiler", "tests"]
+addopts = "-ra --strict-markers"

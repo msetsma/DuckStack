@@ -1,5 +1,8 @@
 # DuckStack Bytecode Virtual Machine
 
+> [!NOTE]
+> This is `msetsma/DuckStack`, a fork of [`duckyPad/DuckStack`](https://github.com/duckyPad/DuckStack) with compiler bug fixes. [FORK_CHANGES.md](FORK_CHANGES.md) lists every difference, [CHANGELOG.md](CHANGELOG.md) the releases, and [CONTRIBUTING.md](CONTRIBUTING.md) the branches and release steps.
+
 DuckStack is a simple **stack-based bytecode VM** for executing compiled **duckyScript** binaries.
 
 [duckyPad](https://dekunukem.github.io/duckyPad-Pro/doc/landing.html) uses it for HID macro scripting.

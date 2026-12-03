@@ -1,0 +1,4 @@
+FUN f(a)
+    VAR a = 1
+END_FUN
+f(1)

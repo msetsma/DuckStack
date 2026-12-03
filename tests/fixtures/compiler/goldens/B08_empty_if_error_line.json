@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "error_comment": "Unknown symbol \"unknown_var\"",
+    "error_line": 5,
+    "error_line_str": "unknown_var = 2",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "exception": "ValueError",
+    "message": "Unknown symbol \"unknown_var\""
+  },
+  "script": "B08_empty_if_error_line.txt"
+}

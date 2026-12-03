@@ -1,0 +1,14 @@
+{
+  "check_syntax": {
+    "dsb_hex": "ff02000d530d3e5313025313033e5301180054011d00540b4d61696e004d792050726f66696c65203200",
+    "dsb_size": 42,
+    "is_success": true
+  },
+  "known_bugs": [],
+  "save": {
+    "dsb_hex": "ff02000d530d3e5313025313033e5301180054011d00540b4d61696e004d792050726f66696c65203200",
+    "dsb_size": 42,
+    "is_success": true
+  },
+  "script": "061_profile_commands.txt"
+}

@@ -1,0 +1,11 @@
+VAR i = 0
+WHILE TRUE
+    i += 1
+    IF i == 2
+        CONTINUE
+    END_IF
+    IF i > 4
+        LBREAK
+    END_IF
+    STRING $i
+END_WHILE

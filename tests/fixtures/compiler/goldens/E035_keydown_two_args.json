@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "Expected 1 args, got 2",
+    "error_line": 1,
+    "error_line_str": "KEYDOWN a b",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "Expected 1 args, got 2",
+    "error_line": 1,
+    "error_line_str": "KEYDOWN a b",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E035_keydown_two_args.txt"
+}

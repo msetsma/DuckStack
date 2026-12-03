@@ -1,0 +1,6 @@
+SHIFT 1
+CTRL /
+CTRL [
+ALT `
+CTRL ~
+GUI .

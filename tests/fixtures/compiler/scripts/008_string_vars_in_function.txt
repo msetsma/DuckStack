@@ -1,0 +1,5 @@
+FUN show(a, b)
+    VAR loc = a + b
+    STRING a=$a b=$b%d loc=$loc
+END_FUN
+show(1, 2)

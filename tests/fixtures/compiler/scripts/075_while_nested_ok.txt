@@ -1,0 +1,10 @@
+VAR i = 0
+VAR j = 0
+WHILE i < 2
+    j = 0
+    WHILE j < 2
+        STRING $i$j
+        j += 1
+    END_WHILE
+    i += 1
+END_WHILE

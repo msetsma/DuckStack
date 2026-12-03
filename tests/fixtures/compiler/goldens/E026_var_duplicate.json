@@ -1,0 +1,17 @@
+{
+  "check_syntax": {
+    "error_comment": "Duplicate var name",
+    "error_line": 2,
+    "error_line_str": "VAR x = 2",
+    "is_success": false
+  },
+  "known_bugs": [],
+  "save": {
+    "error_comment": "Duplicate var name",
+    "error_line": 2,
+    "error_line_str": "VAR x = 2",
+    "gui_message": "Compile failed",
+    "is_success": false
+  },
+  "script": "E026_var_duplicate.txt"
+}

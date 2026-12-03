@@ -1,0 +1,187 @@
+{
+  "BCLR": {
+    "arg_len": 0,
+    "has_return_value": false,
+    "opcode": "BCLR"
+  },
+  "DELAY": {
+    "arg_len": 1,
+    "has_return_value": false,
+    "opcode": "DELAY"
+  },
+  "DP_SLEEP": {
+    "arg_len": 0,
+    "has_return_value": false,
+    "opcode": "SLEEP"
+  },
+  "HALT": {
+    "arg_len": 0,
+    "has_return_value": false,
+    "opcode": "HALT"
+  },
+  "HIDTX": {
+    "arg_len": 1,
+    "has_return_value": false,
+    "opcode": "HIDTX"
+  },
+  "LSR": {
+    "arg_len": 2,
+    "has_return_value": true,
+    "opcode": "LSR"
+  },
+  "MOUSE_MOVE": {
+    "arg_len": 2,
+    "has_return_value": false,
+    "opcode": "MMOV"
+  },
+  "MOUSE_SCROLL": {
+    "arg_len": 2,
+    "has_return_value": false,
+    "opcode": "MSCL"
+  },
+  "OLED_CIRCLE": {
+    "arg_len": 4,
+    "has_return_value": false,
+    "opcode": "OLED_CIRC"
+  },
+  "OLED_CLEAR": {
+    "arg_len": 0,
+    "has_return_value": false,
+    "opcode": "OLED_CLR"
+  },
+  "OLED_CURSOR": {
+    "arg_len": 2,
+    "has_return_value": false,
+    "opcode": "OLED_CUSR"
+  },
+  "OLED_LINE": {
+    "arg_len": 4,
+    "has_return_value": false,
+    "opcode": "OLED_LINE"
+  },
+  "OLED_RECT": {
+    "arg_len": 5,
+    "has_return_value": false,
+    "opcode": "OLED_RECT"
+  },
+  "OLED_RESTORE": {
+    "arg_len": 0,
+    "has_return_value": false,
+    "opcode": "OLED_REST"
+  },
+  "OLED_UPDATE": {
+    "arg_len": 0,
+    "has_return_value": false,
+    "opcode": "OLED_UPDE"
+  },
+  "PEEK16": {
+    "arg_len": 1,
+    "has_return_value": true,
+    "opcode": "PEEK16"
+  },
+  "PEEK32": {
+    "arg_len": 1,
+    "has_return_value": true,
+    "opcode": "PEEK32"
+  },
+  "PEEK8": {
+    "arg_len": 1,
+    "has_return_value": true,
+    "opcode": "PEEK8"
+  },
+  "PEEKU16": {
+    "arg_len": 1,
+    "has_return_value": true,
+    "opcode": "PEEKU16"
+  },
+  "PEEKU8": {
+    "arg_len": 1,
+    "has_return_value": true,
+    "opcode": "PEEKU8"
+  },
+  "POKE16": {
+    "arg_len": 2,
+    "has_return_value": false,
+    "opcode": "POKE16"
+  },
+  "POKE32": {
+    "arg_len": 2,
+    "has_return_value": false,
+    "opcode": "POKE32"
+  },
+  "POKE8": {
+    "arg_len": 2,
+    "has_return_value": false,
+    "opcode": "POKE8"
+  },
+  "PUTS": {
+    "arg_len": 1,
+    "has_return_value": false,
+    "opcode": "PUTS"
+  },
+  "RANDCHR": {
+    "arg_len": 1,
+    "has_return_value": false,
+    "opcode": "RANDCHR"
+  },
+  "RANDINT": {
+    "arg_len": 2,
+    "has_return_value": true,
+    "opcode": "RANDINT"
+  },
+  "RANDUINT": {
+    "arg_len": 2,
+    "has_return_value": true,
+    "opcode": "RANDUINT"
+  },
+  "SKIP_PROFILE": {
+    "arg_len": 1,
+    "has_return_value": false,
+    "opcode": "SKIPP"
+  },
+  "SWC_FILL": {
+    "arg_len": 3,
+    "has_return_value": false,
+    "opcode": "SWCF"
+  },
+  "SWC_RESET": {
+    "arg_len": 1,
+    "has_return_value": false,
+    "opcode": "SWCR"
+  },
+  "SWC_SET": {
+    "arg_len": 4,
+    "has_return_value": false,
+    "opcode": "SWCC"
+  },
+  "UDIV": {
+    "arg_len": 2,
+    "has_return_value": true,
+    "opcode": "UDIV"
+  },
+  "UGT": {
+    "arg_len": 2,
+    "has_return_value": true,
+    "opcode": "UGT"
+  },
+  "UGTE": {
+    "arg_len": 2,
+    "has_return_value": true,
+    "opcode": "UGTE"
+  },
+  "ULT": {
+    "arg_len": 2,
+    "has_return_value": true,
+    "opcode": "ULT"
+  },
+  "ULTE": {
+    "arg_len": 2,
+    "has_return_value": true,
+    "opcode": "ULTE"
+  },
+  "UMOD": {
+    "arg_len": 2,
+    "has_return_value": true,
+    "opcode": "UMOD"
+  }
+}
