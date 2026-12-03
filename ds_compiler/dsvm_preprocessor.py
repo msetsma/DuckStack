@@ -1,6 +1,6 @@
 import sys
 from dsvm_common import *
-from dsvm_common import PARSE_ERROR, ds_func_to_parse_as_str, ds_hid_keyname_dict, ds_line, kw_C_COMMENT, kw_DEFINE, kw_ELSE_IF, kw_END_IF, kw_ENTER, kw_FUN, kw_STRING, replace_operators
+from dsvm_common import PARSE_ERROR, ds_func_to_parse_as_str, ds_hid_keyname_dict, ds_line, get_else_if_rest, kw_C_COMMENT, kw_DEFINE, kw_ELSE_IF, kw_END_FUN, kw_END_IF, kw_END_REM, kw_END_STRING, kw_END_STRINGLN, kw_END_WHILE, kw_ENTER, kw_FUN, kw_FUNCTION, kw_INJECT_MOD, kw_REM, kw_REM_BLOCK, kw_STRING, kw_STRING_BLOCK, kw_STRINGLN, kw_STRINGLN_BLOCK, replace_operators
 import copy
 import re
 import logging
@@ -17,7 +17,7 @@ def needs_rstrip(first_word):
     return True
 
 def replace_DEFINE_once(pgm_line, def_dict):
-    if pgm_line.startswith(kw_STRING+" ") or pgm_line.startswith(kw_STRINGLN+" "):
+    if get_first_word(pgm_line) in (kw_STRING, kw_STRINGLN) and pgm_line not in (kw_STRING, kw_STRINGLN):
         def_dict.pop("TRUE", None)
         def_dict.pop("FALSE", None)
     else:
@@ -85,12 +85,80 @@ def is_valid_var_name(varname):
 
 def get_first_word(pgm_line: str) -> str:
     # B166 fix: a tab ends the command word like a space, as single_pass sees it
-    first_word = pgm_line.replace('\t', ' ').split(' ', 1)[0]
-    # B167: after `STRING<tab>` the text is still rewritten like code (`!`, `$`, `//`),
-    # because a change there changes the bytecode of scripts that compile
-    if first_word in ds_func_to_parse_as_str:
-        return pgm_line.split(' ', 1)[0]
-    return first_word
+    return pgm_line.replace('\t', ' ').split(' ', 1)[0]
+
+def find_open_python_string(text: str, quote: str) -> str:
+    """The quote of the Python string still open after text, '' if none. `quote` is the one open before it."""
+    pos = 0
+    while True:
+        if quote:
+            end = re.compile(r'(?:[^\\]|\\.)*?' + quote, re.DOTALL).match(text, pos)
+            if end is None:
+                # only a backslash carries a string in single quotes to the next line
+                return quote if len(quote) == 3 or text.endswith('\\') else ''
+            pos = end.end()
+        start = re.compile('\'\'\'|"""|\'|"|#').search(text, pos)
+        if start is None or start.group() == '#':
+            return ''
+        quote, pos = start.group(), start.end()
+
+# Lines the preprocessor drops before Python sees the text
+DROPPED_WORDS = {kw_REM, kw_DEFINE}
+# Lines that hold no Python, so a quote in them opens no string
+NO_PYTHON_WORDS = DROPPED_WORDS | {kw_END_FUN, kw_END_IF, kw_END_WHILE, kw_REM_BLOCK, kw_STRING_BLOCK, kw_STRINGLN_BLOCK} | ds_func_to_parse_as_str.keys() | ds_hid_keyname_dict.keys()
+# `FUNCTION<tab>in x` is valid Python: it compiles to nothing in a function that is never called
+NO_FUNCTION_NAMES = {'and', 'as', 'async', 'else', 'for', 'from', 'if', 'import', 'in', 'is', 'not', 'or'}
+
+def update_open_quote(pgm_line: str, has_comment: bool, quote: str) -> str:
+    """The quote of the Python string that is open after the line; see find_open_python_string."""
+    text = pgm_line.split(kw_C_COMMENT, 1)[0] if has_comment else pgm_line
+    text = text.removeprefix(kw_INJECT_MOD).strip(' \t')
+    first_word = get_first_word(text)
+    if not text or first_word in (DROPPED_WORDS if quote else NO_PYTHON_WORDS):
+        return quote
+    return find_open_python_string(text, quote)
+
+def is_function_tab(pgm_line: str) -> bool:
+    match = re.match(r'FUNCTION\t(\w+)', pgm_line)
+    return match is not None and match.group(1) not in NO_FUNCTION_NAMES
+
+def replace_command_tab(pgm_line: str, is_function: bool) -> str:
+    """B167, B168 fix: the line with a space after a text command or FUNCTION."""
+    command, tab, rest = pgm_line.partition('\t')
+    if tab and command in ds_func_to_parse_as_str:
+        return f'{command} {rest}'
+    if tab and command == kw_FUNCTION and is_function:
+        return f'{kw_FUN} {rest}'
+    return pgm_line
+
+def else_if_problem(else_if_rest: str) -> str:
+    """B169 fix: why the text after ELSE IF is no condition, '' if it can be one."""
+    if len(else_if_rest.strip()) == 0:
+        return f'Missing condition after {kw_ELSE_IF}'
+    if re.match(r'\w', else_if_rest):
+        return f'No space after {kw_ELSE_IF}'
+    return ''
+
+def check_else_ifs(rdict: dict) -> dict:
+    """
+    B169 fix: the run_all result, or the error of its first ELSE IF without a condition.
+    Not part of run_all: an import is preprocessed alone before the DEFINEs of the
+    script that uses it can complete its lines.
+    """
+    if not rdict['is_success']:
+        return rdict
+    for line_obj in rdict['dspp_listing_with_indent_level']:
+        else_if_rest = get_else_if_rest(line_obj.content.lstrip(' 	'))
+        problem = '' if else_if_rest is None else else_if_problem(else_if_rest)
+        if problem:
+            return rdict | {
+                'is_success': False,
+                'comments': problem,
+                'error_line_number_starting_from_1': line_obj.orig_lnum_sf1,
+                'error_line_str': line_obj.orig_content,
+                'error_source_fn': line_obj.source_fn,
+            }
+    return rdict
 
 def find_define_comment(pgm_line: str) -> int:
     # B30 fix: `://` is part of a URL, so its `//` starts no comment; any other
@@ -509,6 +577,7 @@ def single_pass(program_listing, define_dict):
     str_block_search_stack = []
     str_block_table = {}
     user_declared_var_dict = {}
+    open_quote = ''
 
     return_dict = {
     'is_success':False,
@@ -538,6 +607,22 @@ def single_pass(program_listing, define_dict):
         if first_word != kw_DEFINE:
             this_line = replace_defines(this_line, define_dict, line_obj)
             first_word = this_line.split()[0]
+
+        is_block_text = (
+            first_word in (kw_END_REM, kw_END_STRINGLN, kw_END_STRING)
+            or is_within_rem_block(line_number_starting_from_1, rem_block_table)
+            or is_within_strlen_block(line_number_starting_from_1, strlen_block_table)
+            or is_within_str_block(line_number_starting_from_1, str_block_table)
+        )
+        if not is_block_text:
+            # The lines of a text block are text, and so is a FUNCTION line in a Python string
+            is_function = not open_quote and is_function_tab(this_line)
+            source_line = line_obj.content.lstrip(' \t')
+            open_quote = update_open_quote(this_line, kw_C_COMMENT in source_line, open_quote)
+            this_line = replace_command_tab(this_line, is_function)
+            first_word = this_line.split()[0]
+            if replace_command_tab(source_line, is_function) != source_line:
+                line_obj.content = replace_command_tab(source_line, is_function)
 
         if first_word == kw_END_REM:
             presult, pcomment = rem_block_end_check(line_number_starting_from_1, rem_block_search_stack, rem_block_table)
@@ -571,7 +656,7 @@ def single_pass(program_listing, define_dict):
             presult, pcomment = func_end_check(line_number_starting_from_1, func_search_stack, func_table)
         elif first_word == kw_IF:
             presult, pcomment = if_check(this_line, line_number_starting_from_1, if_search_stack)
-        elif this_line.startswith(kw_ELSE_IF):
+        elif get_else_if_rest(this_line) is not None:
             this_indent_level -= 1
             presult, pcomment = elseif_check(this_line, line_number_starting_from_1, if_search_stack)
         elif first_word == kw_ELSE:
